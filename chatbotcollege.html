@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Chatbot - College Students | Carvia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.02);
+            padding: 20px 40px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #6366F1;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            background: #6366F1;
+            color: #0f172a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #1D4ED8;
+            transform: translateX(-2px);
+        }
+
+        /* Main Chat Area */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .chat-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .chat-header h2 {
+            color: #6366F1;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .chat-header p {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        /* Chat Interface Placeholder */
+        .chat-interface {
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+        }
+
+        .chat-placeholder {
+            max-width: 600px;
+        }
+
+        .chat-placeholder .ai-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .chat-placeholder h3 {
+            color: #6366F1;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .chat-placeholder p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .start-chat-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .start-chat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature-card h4 {
+            color: #6366F1;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .feature-card p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* College-specific features */
+        .college-features {
+            background: rgba(99,102,241,0.06);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: left;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .college-features h4 {
+            color: #6366F1;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .college-features ul {
+            color: #555;
+            padding-left: 20px;
+        }
+
+        .college-features li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>🤖 Carvia AI Chatbot</h1>
+        <a href="dashboardcollege.html" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Main Chat Container -->
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>Advanced AI Career Guidance</h2>
+            <p>Get personalized career advice, project guidance, and professional development support from our advanced AI assistant</p>
+        </div>
+
+        <!-- Chat Interface -->
+        <div class="chat-interface">
+            <div class="chat-placeholder">
+                <span class="ai-icon">🧠</span>
+                <h3>Your AI Career Guide is Ready!</h3>
+                <p>Ask me about internships, job applications, advanced courses, project ideas, or career transitions. I'm here to help you build your professional future!</p>
+                <button class="start-chat-btn" onclick="startChat()">
+                    🚀 Start Chatting
+                </button>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="features">
+                <div class="feature-card">
+                    <span class="icon">💼</span>
+                    <h4>Internship Guidance</h4>
+                    <p>Get help finding and preparing for internships in your field</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">🎯</span>
+                    <h4>Job Applications</h4>
+                    <p>Tailored advice for job applications and career transitions</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">🚀</span>
+                    <h4>Project Ideas</h4>
+                    <p>Creative project suggestions to build your portfolio</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">📈</span>
+                    <h4>Career Planning</h4>
+                    <p>Long-term career strategy and advancement planning</p>
+                </div>
+            </div>
+
+            <!-- College-specific features -->
+            <div class="college-features">
+                <h4>🎓 College Student Special Features:</h4>
+                <ul>
+                    <li><strong>Academic Planning:</strong> Course selection and major/minor advice</li>
+                    <li><strong>Research Opportunities:</strong> Finding research positions and projects</li>
+                    <li><strong>Graduate School Prep:</strong> GRE/GMAT preparation and application guidance</li>
+                    <li><strong>Leadership Development:</strong> Club involvement and leadership roles</li>
+                    <li><strong>Networking Strategies:</strong> Building professional connections</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startChat() {
+            // Trigger the AI chat widget
+            const chatWidget = document.querySelector('#carvia-ai-chat .chat-toggle');
+            if (chatWidget) {
+                chatWidget.click();
+            }
+        }
+
+        // Auto-start chat after 2 seconds for better UX
+        setTimeout(() => {
+            startChat();
+        }, 2000);
+    </script>
+
+    <!-- AI Chat Widget -->
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+</html>

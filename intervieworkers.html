@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNC Interview & Career Analyzer | Carvia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #F8FAFC;
+            --bg-card: rgba(30, 41, 59, 0.75);
+            --bg-panel: rgba(15, 23, 42, 0.85);
+            --primary: #2563EB;
+            --primary-dark: #4F46E5;
+            --text-main: #333;
+            --text-muted: #888;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .hero {
+            background: #FFFFFF;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+            
+            overflow: hidden;
+            position: relative;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(99,102,241,0.08);
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .back-button:hover {
+            background: rgba(56, 189, 248, 0.2);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .hero-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hero-header h1 {
+            margin: 0 0 16px;
+            font-size: clamp(2rem, 2.5vw, 3rem);
+            color: var(--primary);
+            letter-spacing: 0.02em;
+        }
+
+        .hero-header p {
+            margin: 0;
+            color: #888;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .hero-header .link-text {
+            margin-top: 16px;
+            font-size: 0.9rem;
+        }
+
+        .hero-header .link-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero-header .link-text a:hover {
+            text-decoration: underline;
+        }
+
+        .form-section {
+            margin-bottom: 24px;
+        }
+
+        .form-section h3 {
+            color: var(--primary);
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+
+        .inputs {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .inputs input,
+        .inputs select,
+        .inputs textarea {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: var(--bg-panel);
+            color: #333;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .inputs textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .inputs input::placeholder,
+        .inputs textarea::placeholder {
+            color: #888;
+        }
+
+        .inputs select {
+            cursor: pointer;
+        }
+
+        .button-row {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .button-row button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 14px;
+            background: #2563EB; color: #333;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .button-row button:hover {
+            transform: translateY(-2px);
+            background: var(--primary-dark);
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.2);
+        }
+
+        .result {
+            background: rgba(255,255,255,0.7);
+            border: 1px solid rgba(56, 189, 248, 0.12);
+            border-radius: 20px;
+            padding: 24px;
+            margin-top: 24px;
+            display: none;
+        }
+
+        .result h3 {
+            color: var(--primary);
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .result p,
+        .result ul,
+        .result li {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .result ul {
+            padding-left: 20px;
+        }
+
+        .result li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 700px) {
+            .hero {
+                padding: 24px;
+            }
+
+            .button-row button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <section class="hero">
+            <a href="dashboardworkers.html" class="back-button">&#8592; Back to Dashboard</a>
+            <div class="hero-header">
+                <h1>🚀 MNC Career & Interview Analyzer</h1>
+                <p>Get personalized interview preparation and career guidance for top MNCs. Analyze your profile and get company-specific insights.</p>
+                <p class="link-text">Need help with <a href="enhancingresume.html">resume enhancement</a> or <a href="skillstoimprove.html">skill development</a>?</p>
+            </div>
+
+            <div class="inputs">
+                <input type="text" id="role" placeholder="Current Role (e.g., Junior Developer)">
+                <input type="text" id="target" placeholder="Target Role (e.g., Software Engineer)">
+            </div>
+
+            <div class="form-section">
+                <h3>Select Target MNC</h3>
+                <select id="company">
+                    <option value="">--Select Company--</option>
+                    <option value="tcs">TCS</option>
+                    <option value="infosys">Infosys</option>
+                    <option value="wipro">Wipro</option>
+                    <option value="accenture">Accenture</option>
+                    <option value="cognizant">Cognizant</option>
+                    <option value="google">Google</option>
+                    <option value="amazon">Amazon</option>
+                    <option value="microsoft">Microsoft</option>
+                </select>
+            </div>
+
+            <div class="inputs">
+                <textarea id="skills" placeholder="Your Skills (e.g., HTML, CSS, Python)"></textarea>
+                <textarea id="resume" placeholder="Paste Resume"></textarea>
+                <textarea id="communication" placeholder="Write about yourself"></textarea>
+            </div>
+
+            <div class="form-section">
+                <h3>Select Your Goal</h3>
+                <select id="goal">
+                    <option value="">--Select Goal--</option>
+                    <option value="switch">Switch Company</option>
+                    <option value="promotion">Promotion</option>
+                    <option value="mnc">Join Top MNC</option>
+                </select>
+            </div>
+
+            <div class="button-row">
+                <button onclick="analyze()">🔍 Analyze Profile</button>
+            </div>
+
+            <div class="result" id="output"></div>
+        </section>
+    </div>
+
+<script>
+function analyze() {
+    let company = document.getElementById("company").value;
+    let skills = document.getElementById("skills").value.toLowerCase();
+    let resume = document.getElementById("resume").value.toLowerCase();
+    let communication = document.getElementById("communication").value;
+    let goal = document.getElementById("goal").value;
+
+    if (!company || !skills || !resume || !communication || !goal) {
+        document.getElementById("output").innerHTML = "Please fill all fields!";
+        return;
+    }
+
+    let output = "<h3>🔍 Full Analysis Report</h3>";
+
+    // Company-specific skills
+    let companySkills = {
+        tcs: ["java", "sql", "communication"],
+        infosys: ["data structures", "algorithms", "python"],
+        wipro: ["java", "testing", "aptitude"],
+        accenture: ["cloud", "devops", "communication"],
+        cognizant: ["sql", "testing", "java"],
+        google: ["algorithms", "system design", "coding"],
+        amazon: ["data structures", "system design", "problem solving"],
+        microsoft: ["coding", "system design", "oop"]
+    };
+
+    let required = companySkills[company];
+    let missing = required.filter(skill => !skills.includes(skill));
+
+    // Skill Gap
+    output += "<h4>💻 Skill Gap for " + company.toUpperCase() + "</h4>";
+    if (missing.length > 0) {
+        output += "<ul>";
+        missing.forEach(s => output += "<li>" + s + "</li>");
+        output += "</ul>";
+    } else {
+        output += "You match most required skills!<br>";
+    }
+
+    // Company-specific preparation
+    output += "<h4>🏢 Company Preparation Tips</h4>";
+
+    if (company === "google") {
+        output += "→ Strong DSA + System Design + Competitive Coding<br>";
+    }
+    else if (company === "amazon") {
+        output += "→ Focus on DSA + Leadership Principles<br>";
+    }
+    else if (company === "microsoft") {
+        output += "→ Coding + OOP + Problem Solving<br>";
+    }
+    else {
+        output += "→ Focus on Aptitude + Basic Coding + Communication<br>";
+    }
+
+    // Resume feedback
+    output += "<h4>📄 Resume Suggestions</h4>";
+    if (!resume.includes("project")) output += "→ Add projects<br>";
+    if (!resume.includes("experience")) output += "→ Add experience<br>";
+
+    // Communication
+    output += "<h4>🗣 Communication</h4>";
+    if (communication.length < 100) {
+        output += "→ Improve communication clarity<br>";
+    }
+    output += "→ Practice HR questions<br>";
+
+    // Aptitude
+    output += "<h4>🧠 Aptitude</h4>";
+    output += "→ Practice Quantitative + Logical Reasoning daily<br>";
+
+    // Final Plan
+    output += "<h4>📅 Action Plan</h4>";
+    output += "Week 1: Basics<br>";
+    output += "Week 2: Coding Practice<br>";
+    output += "Week 3: Mock Interviews<br>";
+    output += "Week 4: Apply & Revise<br>";
+
+    document.getElementById("output").innerHTML = output;
+}
+</script>
+    <script src="backend.js"></script>
+</body>
+</html>
+
+
+

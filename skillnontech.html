@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Non-Technical Skills | Carvia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            padding: 20px;
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .back-button {
+            display: inline-block;
+            color: #007bff;
+            text-decoration: none;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            border: 1px solid #007bff;
+            border-radius: 5px;
+        }
+
+        .back-button:hover {
+            background-color: #007bff;
+            color: #333;
+        }
+
+        .hero-header h1 {
+            color: #007bff;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .hero-header p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-section, .output-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .input-section h3, .output-section h3 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .skill-item input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: #333;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .progress {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            height: 20px;
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            background-color: #28a745;
+            height: 100%;
+            border-radius: 10px;
+            text-align: center;
+            color: #333;
+            line-height: 20px;
+            font-size: 12px;
+        }
+
+        .skill-list ul {
+            padding-left: 20px;
+        }
+
+        .skill-list li {
+            margin-bottom: 8px;
+        }
+
+        .skill-list a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .skill-list a:hover {
+            text-decoration: underline;
+        }
+
+        .task-card, .feedback-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .task-card h4, .feedback-card h4 {
+            color: #007bff;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <a href="dashboardworkers.html" class="back-button">&#8592; Back to Dashboard</a>
+            <div class="hero-header">
+                <h1>🚀 Worker Skill Improvement System</h1>
+                <p>Select your role and current skills to generate a personalized improvement plan with tutorials and daily tasks.</p>
+                <p class="link-text">Looking for <a href="skillstoimprove.html">technical skills improvement</a>?</p>
+            </div>
+
+            <div class="content">
+                <div class="input-section">
+                    <h3>Enter Your Details</h3>
+                    <input type="text" id="role" placeholder="e.g. Technician / Worker">
+
+                    <h3>Select Your Skills</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill1" value="Collaborative Intelligence">
+                            <label for="skill1">Collaborative Intelligence</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill2" value="Operational Leadership">
+                            <label for="skill2">Operational Leadership</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill3" value="Professional Communication Clarity">
+                            <label for="skill3">Communication Clarity</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill4" value="Task Efficiency Management">
+                            <label for="skill4">Time Management</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill5" value="Practical Problem Resolution">
+                            <label for="skill5">Problem Solving</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill6" value="Professional Work Ethics">
+                            <label for="skill6">Work Ethics</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill7" value="Workplace Flexibility">
+                            <label for="skill7">Adaptability</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill8" value="Accountability Mindset">
+                            <label for="skill8">Responsibility</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill9" value="Client Interaction Skill">
+                            <label for="skill9">Customer Handling</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill10" value="Smart Decision Ability">
+                            <label for="skill10">Decision Making</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill11" value="Analytical Troubleshooting">
+                            <label for="skill11">Troubleshooting</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill12" value="Rapid Response Ability">
+                            <label for="skill12">Work Speed</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill13" value="Precision Monitoring Skill">
+                            <label for="skill13">Attention to Detail</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill14" value="Cyber Vigilance">
+                            <label for="skill14">Safety Awareness</label>
+                        </div>
+                        <div class="skill-item">
+                            <input type="checkbox" id="skill15" value="Structured Reporting Skill">
+                            <label for="skill15">Documentation</label>
+                        </div>
+                    </div>
+
+                    <button onclick="generatePlan()">Generate Report</button>
+                </div>
+
+                <div class="output-section">
+                    <div id="output">
+                        <h3>📊 Your Report will appear here</h3>
+                        <p>Select your skills and click "Generate Report" to see your personalized improvement plan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function generatePlan() {
+            let role = document.getElementById("role").value.trim();
+
+            let allSkills = [
+                "Collaborative Intelligence",
+                "Operational Leadership",
+                "Professional Communication Clarity",
+                "Task Efficiency Management",
+                "Practical Problem Resolution",
+                "Professional Work Ethics",
+                "Workplace Flexibility",
+                "Accountability Mindset",
+                "Client Interaction Skill",
+                "Smart Decision Ability",
+                "Analytical Troubleshooting",
+                "Rapid Response Ability",
+                "Precision Monitoring Skill",
+                "Cyber Vigilance",
+                "Structured Reporting Skill"
+            ];
+
+            let videos = {
+                "Collaborative Intelligence": "https://www.youtube.com/results?search_query=teamwork+skills",
+                "Operational Leadership": "https://www.youtube.com/results?search_query=leadership+skills",
+                "Professional Communication Clarity": "https://www.youtube.com/results?search_query=communication+skills",
+                "Task Efficiency Management": "https://www.youtube.com/results?search_query=time+management",
+                "Practical Problem Resolution": "https://www.youtube.com/results?search_query=problem+solving+skills",
+                "Professional Work Ethics": "https://www.youtube.com/results?search_query=work+ethics",
+                "Workplace Flexibility": "https://www.youtube.com/results?search_query=adaptability+skills",
+                "Accountability Mindset": "https://www.youtube.com/results?search_query=responsibility+at+work",
+                "Client Interaction Skill": "https://www.youtube.com/results?search_query=customer+service+skills",
+                "Smart Decision Ability": "https://www.youtube.com/results?search_query=decision+making+skills",
+                "Analytical Troubleshooting": "https://www.youtube.com/results?search_query=troubleshooting+skills",
+                "Rapid Response Ability": "https://www.youtube.com/results?search_query=work+efficiency",
+                "Precision Monitoring Skill": "https://www.youtube.com/results?search_query=attention+to+detail",
+                "Cyber Vigilance": "https://www.youtube.com/results?search_query=security+awareness",
+                "Structured Reporting Skill": "https://www.youtube.com/results?search_query=report+writing"
+            };
+
+            let selected = [];
+            document.querySelectorAll("input[type=checkbox]:checked").forEach(cb => {
+                selected.push(cb.value);
+            });
+
+            let missing = allSkills.filter(skill => !selected.includes(skill));
+            let progress = Math.round((selected.length / allSkills.length) * 100);
+
+            let tasks = [
+                "Help a teammate today",
+                "Complete work before deadline",
+                "Communicate clearly in one task",
+                "Solve a small problem calmly",
+                "Improve speed and accuracy",
+                "Write a simple work report"
+            ];
+
+            let randomTask = tasks[Math.floor(Math.random() * tasks.length)];
+
+            let feedback = "";
+            if (progress < 40) {
+                feedback = "Beginner level – focus on teamwork and communication.";
+            } else if (progress < 70) {
+                feedback = "Good – improve leadership and problem-solving.";
+            } else {
+                feedback = "Excellent – you are job-ready!";
+            }
+
+            let html = `
+                <h3>👨‍💼 Role: ${role || "Not specified"}</h3>
+
+                <h3>📊 Progress</h3>
+                <div class="progress">
+                    <div class="progress-bar" style="width:${progress}%">${progress}%</div>
+                </div>
+
+                <h3>✅ Your Skills</h3>
+                <div class="skill-list">
+                    <ul>${selected.map(s => `<li>✔ ${s}</li>`).join("")}</ul>
+                </div>
+
+                <h3>❌ Skills to Improve</h3>
+                <div class="skill-list">
+                    <ul>
+                        ${missing.map(s => `
+                            <li>
+                                ⚠ ${s}<br>
+                                <a href="${videos[s]}" target="_blank">🎥 Watch Tutorial</a>
+                            </li>
+                        `).join("")}
+                    </ul>
+                </div>
+
+                <div class="task-card">
+                    <h4>📅 Daily Task</h4>
+                    <p>👉 ${randomTask}</p>
+                </div>
+
+                <div class="feedback-card">
+                    <h4>🤖 Feedback</h4>
+                    <p>${feedback}</p>
+                </div>
+            `;
+
+            document.getElementById("output").innerHTML = html;
+        }
+    </script>
+
+    <!-- AI Chat Widget -->
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carvia Sign In</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+        body { min-height:100vh; background:linear-gradient(135deg,#F8FAFC,#E0E7FF); color:#333; display:flex; flex-direction:column; }
+        .navbar { display:flex; justify-content:space-between; align-items:center; padding:24px 40px; }
+        .logo { color:#6366F1; font-size:28px; font-weight:700; }
+        .nav-links a { margin-left:18px; color:#555; text-decoration:none; transition:.25s; }
+        .nav-links a:hover { color:#6366F1; }
+        main { flex:1; display:flex; align-items:center; justify-content:center; padding:20px; }
+        .auth-card { width:100%; max-width:420px; background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.02); border:1px solid #eee; border-radius:24px; padding:40px; box-shadow:0 20px 60px rgba(0,0,0,0.08); }
+        .auth-card h1 { color:#6366F1; font-size:30px; margin-bottom:8px; text-align:center; }
+        .auth-card .subtitle { color:#888; margin-bottom:28px; text-align:center; font-size:14px; }
+        .auth-card label { display:block; margin-top:18px; color:#555; font-size:14px; font-weight:500; }
+        .auth-card input, .auth-card select { width:100%; padding:13px 16px; margin-top:8px; border-radius:12px; border:1px solid #CBD5E1; background:rgba(255,255,255,0.9); color:#333; font-size:14px; outline:none; transition:0.3s; font-family:'Inter',sans-serif; }
+        .auth-card input:focus, .auth-card select:focus { border-color:#A5B4FC; box-shadow:0 0 0 3px rgba(165,180,252,0.2); }
+        .auth-card input::placeholder { color:#aaa; }
+        .auth-card button { width:100%; margin-top:28px; padding:14px; border:none; border-radius:14px; background:#2563EB; color:white; font-weight:700; font-size:15px; cursor:pointer; transition:.25s; }
+        .auth-card button:hover { box-shadow:0 6px 20px rgba(99,102,241,0.35); transform:translateY(-2px); }
+        .auth-card button:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+        .footer-text { text-align:center; color:#94a3b8; margin-top:20px; font-size:13px; }
+        #auth-status { text-align:center; font-size:13px; margin-top:14px; padding:10px; border-radius:10px; }
+        @media(max-width:640px){ .navbar { flex-direction:column; gap:14px; padding:20px; } .auth-card { padding:28px; } }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🚀 Carvia</div>
+        <div class="nav-links">
+            <a href="homepage.html">Home</a>
+        </div>
+    </div>
+    <main>
+        <div class="auth-card">
+            <h1>Sign In</h1>
+            <p class="subtitle">Select your role and continue to your dashboard.</p>
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com">
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Enter password">
+            <label for="role">Select Role</label>
+            <select id="role">
+                <option value="school">School</option>
+                <option value="college">College Student</option>
+                <option value="fresher">Fresher</option>
+                <option value="worker">Worker</option>
+            </select>
+            <button onclick="submitAuth()">Continue</button>
+            <p id="auth-status" style="display:none;"></p>
+            <p class="footer-text">Carvia — Design your future with confidence. © 2026</p>
+        </div>
+    </main>
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        function isValidEmail(e) { return emailRegex.test(e); }
+
+        function showStatus(msg, isError=true) {
+            const el = document.getElementById('auth-status');
+            el.textContent = msg;
+            el.style.color = isError ? '#DC2626' : '#059669';
+            el.style.background = isError ? 'rgba(254,202,202,0.5)' : 'rgba(167,243,208,0.5)';
+            el.style.display = 'block';
+        }
+        function hideStatus() { document.getElementById('auth-status').style.display = 'none'; }
+
+        async function submitAuth() {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const role = document.getElementById('role').value;
+            const button = document.querySelector('button');
+            const originalText = button.textContent;
+
+            if (!email || !password) { showStatus('Please enter both email and password.'); return; }
+            if (!isValidEmail(email)) { showStatus('Please enter a valid email address (e.g., user@example.com)'); return; }
+            if (password.length < 6) { showStatus('Password must be at least 6 characters long.'); return; }
+
+            hideStatus();
+            button.textContent = 'Verifying email...';
+            button.disabled = true;
+
+            try {
+                const loginResponse = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (loginResponse.ok) {
+                    const loginData = await loginResponse.json();
+                    loginData.user.userType = role;
+                    localStorage.setItem('token', loginData.token);
+                    localStorage.setItem('user', JSON.stringify(loginData.user));
+                    localStorage.setItem('userId', loginData.user.id);
+                    localStorage.setItem('carvia_user_id', loginData.user.id);
+                    localStorage.setItem('carvia_token', loginData.token);
+                    localStorage.setItem('carvia_user', JSON.stringify(loginData.user));
+                    showStatus('Login successful! Redirecting...', false);
+                    setTimeout(() => { redirectToDashboard(role); }, 1000);
+                } else {
+                    showStatus('Email not found. Creating new account...', false);
+                    button.textContent = 'Creating account...';
+                    const registerResponse = await fetch(`${API_BASE}/auth/register`, {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name: email.split('@')[0], email, password, userType: role })
+                    });
+                    if (registerResponse.ok) {
+                        const registerData = await registerResponse.json();
+                        registerData.user.userType = role;
+                        localStorage.setItem('token', registerData.token);
+                        localStorage.setItem('user', JSON.stringify(registerData.user));
+                        localStorage.setItem('userId', registerData.user.id);
+                        localStorage.setItem('carvia_user_id', registerData.user.id);
+                        localStorage.setItem('carvia_token', registerData.token);
+                        localStorage.setItem('carvia_user', JSON.stringify(registerData.user));
+                        showStatus('Account created! Redirecting...', false);
+                        setTimeout(() => { redirectToDashboard(role); }, 1000);
+                    } else {
+                        const err = await registerResponse.json();
+                        showStatus(err.message || 'Registration failed.');
+                    }
+                }
+            } catch (error) {
+                console.error('Auth error:', error);
+                showStatus('Backend unavailable. Redirecting...', false);
+                setTimeout(() => {
+                    localStorage.setItem('currentUser', email);
+                    localStorage.setItem('userType', role);
+                    redirectToDashboard(role);
+                }, 1500);
+            } finally {
+                if (button.disabled) { button.textContent = originalText; button.disabled = false; }
+            }
+        }
+
+        function redirectToDashboard(userType) {
+            const targets = { school:'dashboardschool.html', college:'dashboardcollege.html', fresher:'dashboardfreshers.html', worker:'dashboardworkers.html' };
+            window.location.href = targets[userType] || 'homepage.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            if (token && user) {
+                try { redirectToDashboard(JSON.parse(user).userType); }
+                catch(e) { localStorage.removeItem('token'); localStorage.removeItem('user'); }
+            }
+        });
+    </script>
+    <script src="backend.js"></script>
+</body>
+</html>

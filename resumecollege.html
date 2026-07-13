@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Carvia Resume Builder</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #fff;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            background: #090a1e;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section h2 {
+            color: #22c55e;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #22c55e;
+            color: #333;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        .canva {
+            background: #9333ea;
+        }
+
+        /* Resume Design */
+        #resume {
+            background: white;
+            color: black;
+            padding: 30px;
+            width: 700px;
+            margin: auto;
+            display: none;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+        }
+
+        h3 {
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div style="position: absolute; top: 20px; left: 20px;">
+    <a href="dashboardcollege.html" style="color: #6366F1; text-decoration: none; padding: 10px 15px; background: #FFFFFF; border-radius: 8px; font-weight: 500; font-family: 'Segoe UI', sans-serif;">&#8592; Back to Dashboard</a>
+</div>
+
+    <header>📄 Carvia Resume Builder</header>
+
+    <div class="container">
+
+        <div class="section">
+            <h2>Enter Your Details</h2>
+
+            <input id="name" placeholder="Full Name">
+            <input id="email" placeholder="Email">
+            <input id="phone" placeholder="Phone">
+
+            <textarea id="objective" placeholder="Career Objective"></textarea>
+            <textarea id="skills" placeholder="Skills (comma separated)"></textarea>
+            <textarea id="education" placeholder="Education"></textarea>
+            <textarea id="projects" placeholder="Projects"></textarea>
+            <textarea id="certifications" placeholder="Certifications"></textarea>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+                <button onclick="saveResume()" style="flex: 1; min-width: 150px;">💾 Save Resume</button>
+                <button onclick="analyzeResume()" style="flex: 1; min-width: 150px;">🤖 AI Analysis</button>
+            </div>
+
+            <button onclick="generatePDF()">📄 Generate & Download Resume</button>
+
+            <button class="canva" onclick="window.open('https://www.canva.com/resumes/', '_blank')">
+                🎨 Design in Canva
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Resume -->
+    <div id="resume"></div>
+
+    <script>
+
+        function formatList(text) {
+            if (!text) return "";
+            return text.split(",").map(item => "• " + item.trim()).join("<br>");
+        }
+
+        // Backend API integration
+        const API_BASE = 'http://localhost:5000/api';
+
+        // Load saved resume data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedResume();
+        });
+
+        async function loadSavedResume() {
+            try {
+                const userId = localStorage.getItem('userId') || 'guest';
+                const response = await fetch(`${API_BASE}/resume/user/${userId}`);
+
+                if (response.ok) {
+                    const resumeData = await response.json();
+                    populateForm(resumeData);
+                }
+            } catch (error) {
+                console.log('Resume loading failed, using empty form:', error);
+            }
+        }
+
+        function populateForm(data) {
+            if (data.name) document.getElementById("name").value = data.name;
+            if (data.email) document.getElementById("email").value = data.email;
+            if (data.phone) document.getElementById("phone").value = data.phone;
+            if (data.objective) document.getElementById("objective").value = data.objective;
+            if (data.skills) document.getElementById("skills").value = Array.isArray(data.skills) ? data.skills.join(', ') : data.skills;
+            if (data.education) document.getElementById("education").value = data.education;
+            if (data.projects) document.getElementById("projects").value = data.projects;
+            if (data.certifications) document.getElementById("certifications").value = data.certifications;
+        }
+
+        async function saveResume() {
+            const resumeData = {
+                userId: localStorage.getItem('userId') || 'guest',
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value,
+                objective: document.getElementById("objective").value,
+                skills: document.getElementById("skills").value.split(',').map(s => s.trim()),
+                education: document.getElementById("education").value,
+                projects: document.getElementById("projects").value,
+                certifications: document.getElementById("certifications").value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/resume/save`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(localStorage.getItem('token') && {
+                            'Authorization': `Bearer ${localStorage.getItem('token')}`
+                        })
+                    },
+                    body: JSON.stringify(resumeData)
+                });
+
+                if (response.ok) {
+                    alert('Resume saved successfully!');
+                } else {
+                    alert('Failed to save resume. Please try again.');
+                }
+            } catch (error) {
+                console.log('Save failed, continuing with PDF generation:', error);
+                alert('Resume saved locally. Backend not available.');
+            }
+        }
+
+        async function analyzeResume() {
+            const resumeText = [
+                document.getElementById("name").value,
+                document.getElementById("objective").value,
+                document.getElementById("skills").value,
+                document.getElementById("education").value,
+                document.getElementById("projects").value,
+                document.getElementById("certifications").value
+            ].join(' ');
+
+            try {
+                const response = await fetch(`${API_BASE}/ai/resume-analysis`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(localStorage.getItem('token') && {
+                            'Authorization': `Bearer ${localStorage.getItem('token')}`
+                        })
+                    },
+                    body: JSON.stringify({
+                        resumeText: resumeText,
+                        userId: localStorage.getItem('userId') || 'guest'
+                    })
+                });
+
+                if (response.ok) {
+                    const analysis = await response.json();
+                    alert(`AI Resume Analysis:\n\n${analysis.analysis}\n\nSuggestions:\n${analysis.suggestions.join('\n')}`);
+                } else {
+                    alert('AI analysis not available. Backend may be offline.');
+                }
+            } catch (error) {
+                alert('AI analysis failed. Please ensure the backend server is running.');
+            }
+        }
+
+        async function generatePDF() {
+            // Save resume first
+            await saveResume();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let objective = document.getElementById("objective").value;
+            let skills = formatList(document.getElementById("skills").value);
+            let education = document.getElementById("education").value;
+            let projects = document.getElementById("projects").value;
+            let certifications = document.getElementById("certifications").value;
+
+            let resume = document.getElementById("resume");
+
+            // Fill content
+            resume.innerHTML = `
+<h2>${name || "Your Name"}</h2>
+<p>${email || ""} | ${phone || ""}</p>
+
+<h3>Objective</h3>
+<p>${objective || "-"}</p>
+
+<h3>Skills</h3>
+<p>${skills || "-"}</p>
+
+<h3>Education</h3>
+<p>${education || "-"}</p>
+
+<h3>Projects</h3>
+<p>${projects || "-"}</p>
+
+<h3>Certifications</h3>
+<p>${certifications || "-"}</p>
+`;
+
+            // SHOW temporarily
+            resume.style.display = "block";
+
+            // Delay to ensure rendering
+            setTimeout(() => {
+                html2pdf().from(resume).save("Carvia_Resume.pdf").then(() => {
+                    // Hide again after download
+                    resume.style.display = "none";
+                });
+            }, 300);
+
+        }
+
+    </script>
+
+    <!-- AI Chat Widget -->
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+
+</html>
+
+

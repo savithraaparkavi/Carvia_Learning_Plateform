@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Enhancer | Carvia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.7);
+            
+            padding: 20px;
+            border-right: 1px solid #eee;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .sidebar h2 {
+            color: #6366F1;
+            margin-bottom: 30px;
+            font-size: 22px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #444;
+            padding: 10px 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #EFF6FF;
+            color: #6366F1;
+            font-weight: 600;
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            margin-left: 220px;
+            padding: 25px 30px;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            color: #6366F1;
+            font-size: 22px;
+        }
+
+        .topbar .user-tag {
+            background: rgba(255, 255, 255, 0.8);
+            
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-size: 14px;
+            color: #444;
+            border: 1px solid #eee;
+        }
+
+        /* HERO BANNER */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #C7D2FE, #FBCFE8);
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .hero h2 {
+            font-size: 24px;
+            color: #3730A3;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #4338CA;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            background: #6366F1;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1D4ED8;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .hero-icon {
+            font-size: 80px;
+            opacity: 0.5;
+        }
+
+        /* ANALYZER CARD */
+        .analyzer-card {
+            background: rgba(255, 255, 255, 0.6);
+            
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease;
+        }
+
+        .analyzer-card h3 {
+            color: #6366F1;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #CBD5E1;
+            background: rgba(255, 255, 255, 0.8);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: #333;
+            resize: vertical;
+            outline: none;
+            transition: 0.3s;
+            margin-bottom: 15px;
+        }
+
+        textarea:focus {
+            border-color: #A5B4FC;
+            box-shadow: 0 0 0 3px rgba(165, 180, 252, 0.2);
+        }
+
+        textarea::placeholder {
+            color: #aaa;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #6366F1, #A78BFA);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .analyze-btn:hover {
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* TIPS CARDS */
+        .section-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #3730A3;
+            margin-bottom: 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.6);
+            
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.15);
+        }
+
+        .card .icon {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .card h4 {
+            color: #3730A3;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* PROGRESS */
+        .progress-section {
+            background: rgba(255, 255, 255, 0.6);
+            
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .progress-section h3 {
+            color: #6366F1;
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+
+        .progress-item {
+            margin-bottom: 16px;
+        }
+
+        .progress-item .label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .bar {
+            height: 10px;
+            background: #EFF6FF;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #A5B4FC, #6366F1);
+            transition: width 0.6s ease;
+        }
+
+        /* RESULT AREA */
+        .result-area {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .suggestions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.7);
+            border-left: 4px solid #A5B4FC;
+            border-radius: 12px;
+            font-size: 13px;
+            color: #374151;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .success-msg {
+            padding: 18px 20px;
+            background: rgba(209, 250, 229, 0.6);
+            border-left: 4px solid #34D399;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #065F46;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🚀 Carvia</h2>
+        <a href="dashboardworkers.html">🏠 Dashboard</a>
+        <a href="careerguidanceworkers.html">🎯 Career Guidance</a>
+        <a href="skillstoimprove.html">📈 Skills to Improve</a>
+        <a href="skillnontech.html">🗣 Non-Tech Skills</a>
+        <a href="enhancingresume.html" class="active">📄 Resume Enhancement</a>
+        <a href="intervieworkers.html">🎤 Interview Prep</a>
+        <a href="homepage.html">🌐 Home</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <h1>📄 Resume Enhancement</h1>
+            <span class="user-tag">👤 Working Professional</span>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+            <div>
+                <h2>Level Up Your Resume 💡</h2>
+                <p>Analyze your resume and get instant AI-powered feedback for IT roles</p>
+                <button class="btn" onclick="document.getElementById('resumeInput').focus()">Start Analyzing</button>
+            </div>
+            <div class="hero-icon">📋</div>
+        </div>
+
+        <!-- QUICK TIPS CARDS -->
+        <p class="section-title">✨ Resume Tips</p>
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🎯</div>
+                <h4>Tailor It</h4>
+                <p>Customize your resume for each job posting.</p>
+            </div>
+            <div class="card">
+                <div class="icon">💼</div>
+                <h4>Add Projects</h4>
+                <p>Showcase real-world projects to stand out.</p>
+            </div>
+            <div class="card">
+                <div class="icon">⚙️</div>
+                <h4>Action Words</h4>
+                <p>Use verbs like "Built", "Led", "Designed".</p>
+            </div>
+            <div class="card">
+                <div class="icon">📊</div>
+                <h4>Quantify Results</h4>
+                <p>Use numbers: "Improved performance by 30%".</p>
+            </div>
+        </div>
+
+        <!-- ANALYZER -->
+        <div class="analyzer-card">
+            <h3>🔍 IT Resume Scanner</h3>
+            <textarea id="resumeInput" placeholder="Paste your full resume text here and click 'Analyze Resume' for instant feedback..."></textarea>
+            <button class="analyze-btn" onclick="analyzeResume()">🔍 Analyze Resume</button>
+
+            <!-- RESULT -->
+            <div class="result-area" id="resultArea" style="margin-top: 25px;">
+                <div id="scoreBadge" class="score-badge"></div>
+                <div id="suggestionOutput"></div>
+            </div>
+        </div>
+
+        <!-- PROGRESS SECTION -->
+        <div class="progress-section">
+            <h3>📈 Resume Strength Tracker</h3>
+            <div class="progress-item">
+                <div class="label"><span>Skills Section</span><span>85%</span></div>
+                <div class="bar"><div class="bar-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="progress-item">
+                <div class="label"><span>Projects & Experience</span><span>70%</span></div>
+                <div class="bar"><div class="bar-fill" style="width: 70%;"></div></div>
+            </div>
+            <div class="progress-item">
+                <div class="label"><span>Keywords & ATS Score</span><span>60%</span></div>
+                <div class="bar"><div class="bar-fill" style="width: 60%;"></div></div>
+            </div>
+            <div class="progress-item">
+                <div class="label"><span>Formatting & Clarity</span><span>90%</span></div>
+                <div class="bar"><div class="bar-fill" style="width: 90%;"></div></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function analyzeResume() {
+            let text = document.getElementById("resumeInput").value.toLowerCase();
+            let score = 0;
+            let suggestions = [];
+            let resultArea = document.getElementById("resultArea");
+            let scoreBadge = document.getElementById("scoreBadge");
+            let suggestionOutput = document.getElementById("suggestionOutput");
+
+            if (text.trim().length < 50) {
+                resultArea.style.display = "block";
+                scoreBadge.style.background = "rgba(254, 202, 202, 0.8)";
+                scoreBadge.style.color = "#B91C1C";
+                scoreBadge.textContent = "⚠️ Please paste a valid resume with enough content!";
+                suggestionOutput.innerHTML = "";
+                return;
+            }
+
+            // Section checks
+            if (text.includes("objective") || text.includes("summary")) score += 10;
+            else suggestions.push("📝 <b>Add a Career Objective or Summary</b> section.");
+
+            if (text.includes("education")) score += 10;
+            else suggestions.push("🎓 <b>Include your Education</b> details.");
+
+            if (text.includes("project")) score += 15;
+            else suggestions.push("💼 <b>Add Projects</b> — very important for IT roles.");
+
+            if (text.includes("skill")) score += 15;
+            else suggestions.push("🛠️ <b>Mention Technical Skills</b> clearly.");
+
+            if (text.includes("experience") || text.includes("internship")) score += 15;
+            else suggestions.push("🏢 <b>Include past Internship</b> or Experience.");
+
+            let skills = ["python", "java", "c++", "html", "css", "javascript", "sql", "react", "node"];
+            let foundSkills = skills.filter(s => text.includes(s));
+            if (foundSkills.length >= 3) score += 15;
+            else suggestions.push("💻 <b>Add more technical skills</b> like Python, Java, Web technologies.");
+
+            let actionWords = ["developed", "built", "designed", "implemented", "created", "managed", "led"];
+            if (actionWords.some(word => text.includes(word))) score += 10;
+            else suggestions.push("⚙️ <b>Use action verbs</b> like 'Developed', 'Built', 'Designed'.");
+
+            if (text.length > 300) score += 10;
+            else suggestions.push("📄 <b>Add more content</b> — your resume is too brief.");
+
+            // Display result
+            let color = "#B91C1C"; let bg = "rgba(254, 202, 202, 0.8)"; let label = "Needs Improvement";
+            if (score > 80) { color = "#065F46"; bg = "rgba(167, 243, 208, 0.8)"; label = "Excellent! 🎉"; }
+            else if (score > 50) { color = "#92400E"; bg = "rgba(253, 230, 138, 0.8)"; label = "Good — Keep Improving!"; }
+
+            scoreBadge.style.background = bg;
+            scoreBadge.style.color = color;
+            scoreBadge.textContent = `Score: ${score}/100 — ${label}`;
+
+            if (suggestions.length > 0) {
+                suggestionOutput.innerHTML = `
+                    <p style="font-weight: 600; color: #3730A3; margin-bottom: 12px; font-size: 15px;">🚀 Actionable Suggestions</p>
+                    <div class="suggestions-list">
+                        ${suggestions.map(s => `<div class="suggestion-item">${s}</div>`).join("")}
+                    </div>
+                `;
+            } else {
+                suggestionOutput.innerHTML = `<div class="success-msg">✅ Your resume looks great and follows all IT best practices. Well done!</div>`;
+            }
+
+            resultArea.style.display = "block";
+            resultArea.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    </script>
+
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+</html>

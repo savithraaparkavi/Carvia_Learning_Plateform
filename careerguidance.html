@@ -1,0 +1,365 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Guidance | Carvia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #F8FAFC;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --primary: #2563EB;
+            --text-main: #333;
+            --text-muted: #888;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 240px;
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.02);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            border-right: 1px solid #eee;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+        }
+
+        .sidebar .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 20px;
+            
+        }
+
+        .sidebar a {
+            color: #939fc8;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #EFF6FF;
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 240px;
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .header .back-button:hover {
+            background: rgba(56, 189, 248, 0.2);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .header .title-section {
+            text-align: center;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 36px;
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .header p {
+            color: #888;
+            font-size: 16px;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            
+            border: 1px solid #CBD5E1;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .form-container h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question label {
+            display: block;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .question select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .question select option {
+            background: #fff;
+            color: #333;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 12px;
+            background: #2563EB; color: #333;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .form-container button:hover {
+            background: #1D4ED8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Result */
+        .result-box {
+            width: 100%;
+            max-width: 600px;
+            background: #FFFFFF;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            
+            border: 1px solid #CBD5E1;
+        }
+
+        .result-box h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .result-box p {
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo">Carvia</div>
+        <a href="dashboardschool.html">🏠 Dashboard</a>
+        <a href="homepage.html">Home</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+        <div class="header">
+            <div class="title-section">
+                <h1>🎯 AI Career Guidance</h1>
+                <p>Answer the questions to get your perfect career suggestion.</p>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <h2>Career Assessment Quiz</h2>
+            <div class="question">
+                <label>1. Do you like coding?</label>
+                <select id="q1">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+            <div class="question">
+                <label>2. Do you like design?</label>
+                <select id="q2">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+            <div class="question">
+                <label>3. Interested in AI?</label>
+                <select id="q3">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+            <div class="question">
+                <label>4. Like problem solving?</label>
+                <select id="q4">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+            <div class="question">
+                <label>5. Good at maths?</label>
+                <select id="q5">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+            <div class="question">
+                <label>6. Like data analysis?</label>
+                <select id="q6">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+            <div class="question">
+                <label>7. Interested in cyber security?</label>
+                <select id="q7">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+            <div class="question">
+                <label>8. Like web development?</label>
+                <select id="q8">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+            <div class="question">
+                <label>9. Like creative work?</label>
+                <select id="q9">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+            <div class="question">
+                <label>10. Logical thinking strong?</label>
+                <select id="q10">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+            <button onclick="analyzeCareer()">Get Career Suggestion</button>
+        </div>
+
+        <div class="result-box">
+            <h2 id="result">Your result will appear here</h2>
+            <p id="courses"></p>
+            <p id="skills"></p>
+        </div>
+    </div>
+
+    <script>
+        function analyzeCareer() {
+            let full = 0, ai = 0, data = 0, cyber = 0, design = 0;
+            const q1 = document.getElementById('q1').value;
+            const q2 = document.getElementById('q2').value;
+            const q3 = document.getElementById('q3').value;
+            const q4 = document.getElementById('q4').value;
+            const q5 = document.getElementById('q5').value;
+            const q6 = document.getElementById('q6').value;
+            const q7 = document.getElementById('q7').value;
+            const q8 = document.getElementById('q8').value;
+            const q9 = document.getElementById('q9').value;
+            const q10 = document.getElementById('q10').value;
+
+            if (q1 === 'Yes') { full += 2; ai += 1; }
+            if (q2 === 'Yes') { design += 3; }
+            if (q3 === 'Yes') { ai += 3; }
+            if (q4 === 'Yes') { full += 1; ai += 1; }
+            if (q5 === 'Yes') { ai += 2; data += 2; }
+            if (q6 === 'Yes') { data += 3; }
+            if (q7 === 'Yes') { cyber += 3; }
+            if (q8 === 'Yes') { full += 3; }
+            if (q9 === 'Yes') { design += 2; }
+            if (q10 === 'Yes') { ai += 1; data += 1; }
+
+            const max = Math.max(full, ai, data, cyber, design);
+            let career = '', course = '', skill = '';
+
+            if (max === full) {
+                career = '?? Full Stack Developer';
+                course = 'HTML, CSS, JavaScript, React';
+                skill = 'Build projects, improve coding';
+            } else if (max === ai) {
+                career = '?? AI / ML Engineer';
+                course = 'Python, Machine Learning';
+                skill = 'Maths, algorithms';
+            } else if (max === data) {
+                career = '?? Data Scientist';
+                course = 'Python, SQL, Data Analysis';
+                skill = 'Statistics, visualization';
+            } else if (max === cyber) {
+                career = '?? Cyber Security Analyst';
+                course = 'Networking, Security';
+                skill = 'Ethical hacking, protection';
+            } else {
+                career = '?? UI/UX Designer';
+                course = 'Figma, CSS, Design tools';
+                skill = 'Creativity, user experience';
+            }
+
+            document.getElementById('result').innerText = '?? Suggested Career: ' + career;
+            document.getElementById('courses').innerText = '?? Recommended Courses: ' + course;
+            document.getElementById('skills').innerText = '?? Skills to Improve: ' + skill;
+        }
+    </script>
+
+    <!-- AI Chat Widget -->
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+
+</html>

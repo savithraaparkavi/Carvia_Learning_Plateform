@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Job Skill Guide</title>
+
+<style>
+        :root {
+            --bg-dark: #F8FAFC;
+            --bg-card: rgba(30, 41, 59, 0.75);
+            --bg-panel: rgba(15, 23, 42, 0.85);
+            --primary: #2563EB;
+            --primary-dark: #4F46E5;
+            --text-main: #333;
+            --text-muted: #888;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 960px;
+        }
+
+        .hero {
+            background: #FFFFFF;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+            
+            overflow: hidden;
+            position: relative;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(99,102,241,0.08);
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .back-button:hover {
+            background: rgba(56, 189, 248, 0.2);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .hero-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hero-header h1 {
+            margin: 0;
+            font-size: clamp(2rem, 2.5vw, 3rem);
+            color: var(--primary);
+            letter-spacing: 0.02em;
+        }
+
+        .hero-header p {
+            margin: 14px auto 0;
+            max-width: 640px;
+            color: #888;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .hero-header .link-text {
+            margin-top: 16px;
+            font-size: 0.9rem;
+        }
+
+        .hero-header .link-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero-header .link-text a:hover {
+            text-decoration: underline;
+        }
+
+        .inputs {
+            display: grid;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .inputs input {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: var(--bg-panel);
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .inputs input::placeholder {
+            color: #888;
+        }
+
+        .button-row {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .button-row button {
+            padding: 14px 26px;
+            border: none;
+            border-radius: 14px;
+            background: #2563EB; color: #333;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .button-row button:hover {
+            transform: translateY(-2px);
+            background: var(--primary-dark);
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.2);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.7);
+            border: 1px solid rgba(56, 189, 248, 0.12);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+        }
+
+        .card h3 {
+            margin: 0 0 14px;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .card p,
+        .card a {
+            color: #333;
+            margin: 0;
+            line-height: 1.7;
+            font-size: 0.98rem;
+        }
+
+        .card a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        .result-card {
+            grid-column: 1 / -1;
+            background: rgba(99,102,241,0.06);
+            border-color: rgba(56, 189, 248, 0.35);
+        }
+
+        @media (max-width: 700px) {
+            .hero {
+                padding: 24px;
+            }
+
+            .button-row button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <a href="dashboardworkers.html" class="back-button">&#8592; Back to Dashboard</a>
+            <div class="hero-header">
+                <h1>🚀 Job Skill Guide</h1>
+                <p>Enter your target role and current skills to discover missing skills, learning links, and live job opportunities.</p>
+                <p class="link-text">Looking for <a href="skillnontech.html">non-technical skills improvement</a>?</p>
+            </div>
+
+            <div class="inputs">
+                <input id="role" placeholder="Enter Role (e.g. Python Developer)">
+                <input id="skills" placeholder="Enter Your Skills (comma separated)">
+            </div>
+
+            <div class="button-row">
+                <button onclick="run()">Analyze Skills</button>
+            </div>
+
+            <div id="output" class="cards"></div>
+        </section>
+    </div>
+
+    <script>
+        function run() {
+            let role = document.getElementById("role").value.trim().toLowerCase();
+            let userSkills = document.getElementById("skills").value.toLowerCase().split(",").map(s => s.trim()).filter(Boolean);
+
+            if (!role) {
+                alert("Please enter a role before analyzing.");
+                return;
+            }
+
+            let required = [];
+            if (role.includes("python")) {
+                required = ["python", "sql", "data structures"];
+            } else if (role.includes("java")) {
+                required = ["java", "spring", "oop"];
+            } else if (role.includes("frontend")) {
+                required = ["html", "css", "javascript"];
+            } else {
+                required = ["problem solving", "communication"];
+            }
+
+            let missing = required.filter(skill => !userSkills.includes(skill));
+            let learning = missing.map(skill => {
+                let link = "https://www.youtube.com/results?search_query=" + encodeURIComponent(skill + " tutorial");
+                return `<p><a href="${link}" target="_blank">Learn ${skill}</a></p>`;
+            }).join("");
+
+            let query = encodeURIComponent(role);
+            let linkedin = "https://www.linkedin.com/jobs/search/?keywords=" + query;
+            let internshala = "https://internshala.com/jobs/" + role.replace(/ /g, "-");
+            let naukri = "https://www.naukri.com/" + role.replace(/ /g, "-") + "-jobs";
+
+            document.getElementById("output").innerHTML = `
+                <div class="card result-card">
+                    <h3>📌 Role</h3>
+                    <p>${role}</p>
+                </div>
+                <div class="card">
+                    <h3>🛠 Required Skills</h3>
+                    <p>${required.join(", ")}</p>
+                </div>
+                <div class="card">
+                    <h3>❌ Missing Skills</h3>
+                    <p>${missing.length ? missing.join(", ") : "None — you are ready! 🎉"}</p>
+                </div>
+                <div class="card">
+                    <h3>📚 Learning Resources</h3>
+                    ${learning || "<p>You already have the main required skills.</p>"}
+                </div>
+                <div class="card">
+                    <h3>🔍 Job Links</h3>
+                    <p><a href="${linkedin}" target="_blank">LinkedIn Jobs</a></p>
+                    <p><a href="${internshala}" target="_blank">Internshala Jobs</a></p>
+                    <p><a href="${naukri}" target="_blank">Naukri Jobs</a></p>
+                </div>
+            `;
+        }
+    </script>
+
+    <!-- AI Chat Widget -->
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+</html>         
+
+

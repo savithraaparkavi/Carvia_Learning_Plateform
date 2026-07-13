@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carvia Platform - Tutorials</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 240px;
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.02);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            border-right: 1px solid #eee;
+            height: 100vh;
+            position: fixed;
+        }
+
+        .sidebar .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #6366F1;
+            text-align: center;
+            margin-bottom: 20px;
+            
+        }
+
+        .sidebar a {
+            color: #555;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #EFF6FF;
+            color: #6366F1;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 240px;
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            color: #6366F1;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .container {
+            background: #FFFFFF;
+            padding: 35px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 40px;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            
+        }
+
+        h2 {
+            color: #3730A3;
+            font-size: 20px;
+            margin-bottom: 15px;
+            margin-top: 10px;
+        }
+
+        select,
+        button {
+            padding: 12px 15px;
+            margin: 10px 0 20px 0;
+            font-size: 15px;
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            background: rgba(255,255,255,0.8);
+            color: #333;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        select:focus {
+            border-color: #6366F1;
+        }
+
+        select option {
+            background: #fff;
+            color: #333;
+        }
+
+        button {
+            background: #2563EB; color: #333;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover {
+            background: #1D4ED8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 25px 0;
+        }
+
+        iframe {
+            margin-top: 20px;
+            border-radius: 12px;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo">Carvia</div>
+        <a href="dashboardcollege.html">&#8592; Dashboard</a>
+        <a href="homepage.html">Home</a>
+        <a href="careerguidance.html">Career Guidance</a>
+        <a href="course.html">Course</a>
+        <a href="quizzescollege.html">Quiz</a>
+        <a href="tutorialcollege.html" class="active">Tutorial</a>
+        <a href="debugcollege.html">Debug</a>
+        <a href="progresscollege.html">Progress</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+        <h1>🚀 Tutorials & Sandboxes</h1>
+        <p class="subtitle">Quickly launch compilers or learn from focused domains and video tutorials.</p>
+
+        <div class="container">
+            <!-- LANGUAGE SECTION -->
+            <h2>💻 Select Programming Language</h2>
+            <select id="language">
+                <option value="">-- Select Language --</option>
+                <option value="python">Python</option>
+                <option value="c">C</option>
+                <option value="cpp">C++</option>
+                <option value="java">Java</option>
+                <option value="js">JavaScript</option>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="sql">SQL</option>
+                <option value="php">PHP</option>
+                <option value="go">Go</option>
+                <option value="ruby">Ruby</option>
+                <option value="swift">Swift</option>
+                <option value="kotlin">Kotlin</option>
+                <option value="rust">Rust</option>
+            </select>
+
+            <button onclick="openCompiler()">▶ Open Compiler</button>
+
+            <hr>
+
+            <!-- DOMAIN SECTION -->
+            <h2>🌐 Select Domain</h2>
+            <select id="domain">
+                <option value="">-- Select Domain --</option>
+                <option value="ml">Machine Learning</option>
+                <option value="cloud">Cloud Computing</option>
+                <option value="iot">IoT</option>
+                <option value="cyber">Cybersecurity</option>
+                <option value="fullstack">Full Stack</option>
+                <option value="datascience">Data Science</option>
+            </select>
+
+            <button onclick="openDomain()">🚀 Open Domain Tool & Tutorial</button>
+        </div>
+
+        <!-- VIDEO SECTION -->
+        <h2 style="font-size: 24px; color: #6366F1;">📺 Video Tutorial</h2>
+        <div id="videoContainer">
+            <p style="color: #94a3b8; font-size: 14px; margin-top: 10px;">Select a domain above to load its tutorial
+                video.</p>
+        </div>
+    </div>
+
+    <script>
+        // LANGUAGE REDIRECTION
+        function openCompiler() {
+            let lang = document.getElementById("language").value;
+
+            if (!lang) {
+                alert("Please select a language");
+                return;
+            }
+
+            let links = {
+                python: "https://www.programiz.com/python-programming/online-compiler",
+                c: "https://www.programiz.com/c-programming/online-compiler",
+                cpp: "https://www.programiz.com/cpp-programming/online-compiler",
+                java: "https://www.programiz.com/java-programming/online-compiler",
+                js: "https://www.programiz.com/javascript/online-compiler",
+                html: "https://www.programiz.com/html/online-compiler",
+                css: "https://www.programiz.com/css/online-compiler",
+                sql: "https://www.programiz.com/sql/online-compiler",
+                php: "https://www.programiz.com/php/online-compiler",
+                go: "https://www.programiz.com/go/online-compiler",
+                ruby: "https://www.programiz.com/ruby/online-compiler",
+                swift: "https://www.programiz.com/swift/online-compiler",
+                kotlin: "https://www.programiz.com/kotlin/online-compiler",
+                rust: "https://www.programiz.com/rust/online-compiler"
+            };
+
+            window.open(links[lang], "_blank");
+        }
+
+        // DOMAIN + VIDEO
+        function openDomain() {
+            let domain = document.getElementById("domain").value;
+
+            if (!domain) {
+                alert("Please select a domain");
+                return;
+            }
+
+            let links = {
+                ml: "https://colab.research.google.com",
+                cloud: "https://aws.amazon.com/free",
+                iot: "https://www.tinkercad.com",
+                cyber: "https://tryhackme.com",
+                fullstack: "https://codepen.io",
+                datascience: "https://www.kaggle.com"
+            };
+
+            let videos = {
+                ml: "https://www.youtube.com/embed/inN8seMm7UI",
+                cloud: "https://www.youtube.com/embed/ulprqHHWlng",
+                iot: "https://www.youtube.com/embed/0rV9h2Z5k6c",
+                cyber: "https://www.youtube.com/embed/2TofunAI6fU",
+                fullstack: "https://www.youtube.com/embed/zJSY8tbf_ys",
+                datascience: "https://www.youtube.com/embed/r-uOLxNrNk8"
+            };
+
+            // Open domain tool
+            window.open(links[domain], "_blank");
+
+            // Show tutorial video
+            document.getElementById("videoContainer").innerHTML =
+                `<iframe width="700" height="394"
+        src="${videos[domain]}"
+        frameborder="0"
+        allowfullscreen></iframe>`;
+        }
+    </script>
+
+    <!-- AI Chat Widget -->
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+
+</html>
+
+

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracker | Carvia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.7);
+            
+            padding: 20px;
+            border-right: 1px solid #eee;
+            position: fixed;
+            top: 0; left: 0;
+        }
+
+        .sidebar h2 { color: #6366F1; margin-bottom: 30px; font-size: 22px; }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #444;
+            padding: 10px 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: #EFF6FF;
+            color: #6366F1;
+            font-weight: 600;
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            margin-left: 220px;
+            padding: 25px 30px;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 { color: #6366F1; font-size: 22px; }
+
+        .topbar .user-tag {
+            background: rgba(255,255,255,0.8);
+            
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-size: 14px;
+            color: #444;
+            border: 1px solid #eee;
+        }
+
+        /* HERO */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 30px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #C7D2FE, #FBCFE8);
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .hero h2 { font-size: 22px; color: #3730A3; margin-bottom: 6px; }
+        .hero p { color: #4338CA; font-size: 14px; }
+        .hero-icon { font-size: 72px; opacity: 0.5; }
+
+        /* CARDS GRID */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            padding: 22px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.6);
+            
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(99,102,241,0.15); }
+
+        .card .icon { font-size: 26px; margin-bottom: 10px; }
+        .card h4 { color: #3730A3; font-size: 14px; margin-bottom: 6px; }
+        .card .stat { font-size: 28px; font-weight: 700; color: #6366F1; }
+        .card p { color: #666; font-size: 12px; margin-top: 4px; }
+
+        /* PROGRESS SECTION */
+        .progress-section {
+            background: rgba(255, 255, 255, 0.6);
+            
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .progress-section h3 { color: #6366F1; margin-bottom: 22px; font-size: 17px; }
+
+        .progress-item { margin-bottom: 18px; }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 7px;
+            font-weight: 500;
+        }
+
+        .bar {
+            height: 11px;
+            background: #EFF6FF;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #A5B4FC, #6366F1);
+            transition: width 0.8s ease;
+        }
+
+        .bar-fill.green  { background: linear-gradient(90deg, #6EE7B7, #10B981); }
+        .bar-fill.orange { background: linear-gradient(90deg, #FCD34D, #F59E0B); }
+
+        /* REMARKS */
+        .remark-card {
+            background: rgba(255, 255, 255, 0.6);
+            
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #A5B4FC;
+        }
+
+        .remark-card h3 { color: #6366F1; margin-bottom: 15px; font-size: 16px; }
+        .remark-card p { color: #555; font-size: 14px; line-height: 1.8; }
+        .remark-card strong { color: #4338CA; }
+
+        /* UPDATED TAG */
+        .last-updated {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 20px;
+            padding: 10px;
+            background: rgba(99,102,241,0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(99,102,241,0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🚀 Carvia</h2>
+        <a href="dashboardfreshers.html">🏠 Dashboard</a>
+        <a href="careerguidancefreshers.html">🎯 Career Guidance</a>
+        <a href="coursefreshers.html">📚 Courses</a>
+        <a href="quizzfreshers.html">❓ Quiz</a>
+        <a href="tutorialfreshers.html">🎓 Tutorial</a>
+        <a href="debugfreshers.html">🐛 Debug</a>
+        <a href="progressfreshers.html" class="active">📈 Progress</a>
+        <a href="interviewfreshers.html">🎤 Interview</a>
+        <a href="jobalertsfreshers.html">🔔 Job Alerts</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <h1>📈 Progress Tracker</h1>
+            <span class="user-tag">👤 Fresher</span>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+            <div>
+                <h2>Track Your Growth 💡</h2>
+                <p>Monitor your skills, quizzes, and course completions in one place</p>
+            </div>
+            <div class="hero-icon">📊</div>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="cards">
+            <div class="card">
+                <div class="icon">✅</div>
+                <h4>Attendance</h4>
+                <div class="stat" id="attendanceStat">90%</div>
+                <p>Consistent presence</p>
+            </div>
+            <div class="card">
+                <div class="icon">📝</div>
+                <h4>Assignments</h4>
+                <div class="stat" id="assignmentStat">80%</div>
+                <p>Submitted on time</p>
+            </div>
+            <div class="card">
+                <div class="icon">🧪</div>
+                <h4>Tests</h4>
+                <div class="stat" id="testStat">75%</div>
+                <p>Average score</p>
+            </div>
+            <div class="card">
+                <div class="icon">💼</div>
+                <h4>Projects</h4>
+                <div class="stat" id="projectStat">85%</div>
+                <p>Completion rate</p>
+            </div>
+        </div>
+
+        <!-- PROGRESS BARS -->
+        <div class="progress-section">
+            <h3>📊 Overall Performance</h3>
+
+            <div class="progress-item" data-type="attendance">
+                <div class="progress-label"><span>Attendance</span><span id="attendanceLabel">90%</span></div>
+                <div class="bar"><div class="bar-fill green" style="width: 90%;"></div></div>
+            </div>
+            <div class="progress-item" data-type="assignments">
+                <div class="progress-label"><span>Assignments</span><span id="assignmentsLabel">80%</span></div>
+                <div class="bar"><div class="bar-fill" style="width: 80%;"></div></div>
+            </div>
+            <div class="progress-item" data-type="tests">
+                <div class="progress-label"><span>Tests</span><span id="testsLabel">75%</span></div>
+                <div class="bar"><div class="bar-fill orange" style="width: 75%;"></div></div>
+            </div>
+            <div class="progress-item" data-type="projects">
+                <div class="progress-label"><span>Projects</span><span id="projectsLabel">85%</span></div>
+                <div class="bar"><div class="bar-fill green" style="width: 85%;"></div></div>
+            </div>
+        </div>
+
+        <!-- AI REMARKS -->
+        <div class="remark-card">
+            <h3>💡 AI Remarks &amp; Tips</h3>
+            <p id="remarkText">
+                You are performing well overall. Keep up the consistency!<br><br>
+                <strong>Tip:</strong> Focus a bit more on test preparation — your project execution and logical thinking are excellent! 🚀
+            </p>
+        </div>
+
+        <div class="last-updated" id="lastUpdated">Last updated: Just now</div>
+    </div>
+
+    <script src="backend.js"></script>
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserProgress();
+            setInterval(loadUserProgress, 30000);
+        });
+
+        async function loadUserProgress() {
+            try {
+                const userId = localStorage.getItem('userId') || 'guest';
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_BASE}/progress/user/${userId}`, {
+                    headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    updateDisplay(data);
+                } else { loadDemoProgress(); }
+            } catch (e) { loadDemoProgress(); }
+        }
+
+        function loadDemoProgress() {
+            updateDisplay({
+                overall: {
+                    attendance: Math.floor(Math.random() * 20) + 75,
+                    assignments: Math.floor(Math.random() * 20) + 70,
+                    tests: Math.floor(Math.random() * 25) + 65,
+                    projects: Math.floor(Math.random() * 20) + 75
+                },
+                aiRemarks: {
+                    performance: "Great progress so far! You're building a solid foundation.",
+                    tip: "Keep practicing regularly and stay consistent with daily challenges."
+                },
+                lastUpdated: new Date().toISOString()
+            });
+        }
+
+        function updateDisplay(data) {
+            const o = data.overall;
+            updateBar('attendance', o.attendance, 'green');
+            updateBar('assignments', o.assignments, '');
+            updateBar('tests', o.tests, 'orange');
+            updateBar('projects', o.projects, 'green');
+
+            document.getElementById('attendanceStat').textContent = o.attendance + '%';
+            document.getElementById('assignmentStat').textContent = o.assignments + '%';
+            document.getElementById('testStat').textContent = o.tests + '%';
+            document.getElementById('projectStat').textContent = o.projects + '%';
+
+            if (data.aiRemarks) {
+                document.getElementById('remarkText').innerHTML =
+                    `${data.aiRemarks.performance}<br><br><strong>Tip:</strong> ${data.aiRemarks.tip} 🚀`;
+            }
+            const t = new Date(data.lastUpdated);
+            document.getElementById('lastUpdated').textContent = `Last updated: ${t.toLocaleString()}`;
+        }
+
+        function updateBar(type, pct, colorClass) {
+            const item = document.querySelector(`[data-type="${type}"]`);
+            if (!item) return;
+            const fill = item.querySelector('.bar-fill');
+            const label = item.querySelector('.progress-label span:last-child');
+            fill.style.width = '0%';
+            fill.className = 'bar-fill' + (colorClass ? ' ' + colorClass : '');
+            setTimeout(() => { fill.style.width = pct + '%'; }, 100);
+            if (label) label.textContent = pct + '%';
+        }
+    </script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARVIA Programming Courses</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #F8FAFC;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --primary: #2563EB;
+            --text-main: #333;
+            --text-muted: #888;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 240px;
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.02);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            border-right: 1px solid #eee;
+            height: 100vh;
+            position: fixed;
+        }
+
+        .sidebar .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #6366F1;
+            text-align: center;
+            margin-bottom: 20px;
+            
+        }
+
+        .sidebar a {
+            color: #555;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #EFF6FF;
+            color: #6366F1;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 240px;
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #6366F1;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Glowy Cards */
+        .card {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 30px;
+            text-align: center;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.1), 0 0 40px rgba(14, 165, 233, 0.05) inset;
+            border: 1px solid #eee;
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+            border-color: var(--primary);
+        }
+
+        .card h3 {
+            color: #3730A3;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px 0;
+            background-color: transparent;
+            color: #6366F1;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            border: 1px solid #6366F1;
+            transition: 0.3s;
+        }
+
+        .card:hover .btn {
+            background-color: #6366F1;
+            color: #020617;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo">Carvia</div>
+        <a href="dashboardfreshers.html">&#8592; Dashboard</a>
+        <a href="homepage.html">Home</a>
+        <a href="careerguidencefreshers.html">Career Guidance</a>
+        <a href="coursefreshers.html">Course</a>
+        <a href="quizzfreshers.html">Quiz</a>
+        <a href="tutorialfreshers.html" class="active">Tutorial</a>
+        <a href="debugfreshers.html">Debug</a>
+        <a href="progressfreshers.html">Progress</a>
+        <a href="interviewfreshers.html">Interview</a>
+        <a href="jobalertsfreshers.html">Job Alerts</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <div class="header">
+            <h1>🚀 Programming Courses</h1>
+            <p>Learn coding with free hand-picked YouTube tutorials.</p>
+        </div>
+
+        <div class="grid">
+            <!-- C Programming -->
+            <div class="card" onclick="window.open('https://www.youtube.com/watch?v=KJgsSFOSQv0', '_blank')">
+                <h3>C Programming</h3>
+                <p>Learn basics to advanced C programming.</p>
+                <div class="btn">Watch Tutorial</div>
+            </div>
+
+            <!-- C++ -->
+            <div class="card" onclick="window.open('https://www.youtube.com/watch?v=vLnPwxZdW4Y', '_blank')">
+                <h3>C++</h3>
+                <p>Master object-oriented programming with C++.</p>
+                <div class="btn">Watch Tutorial</div>
+            </div>
+
+            <!-- Python -->
+            <div class="card" onclick="window.open('https://www.youtube.com/watch?v=_uQrJ0TkZlc', '_blank')">
+                <h3>Python</h3>
+                <p>Beginner to advanced Python course.</p>
+                <div class="btn">Watch Tutorial</div>
+            </div>
+
+            <!-- Java -->
+            <div class="card" onclick="window.open('https://www.youtube.com/watch?v=eIrMbAQSU34', '_blank')">
+                <h3>Java</h3>
+                <p>Complete Java programming guide.</p>
+                <div class="btn">Watch Tutorial</div>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="card" onclick="window.open('https://www.youtube.com/watch?v=PkZNo7MFNFg', '_blank')">
+                <h3>JavaScript</h3>
+                <p>Learn web development with JavaScript.</p>
+                <div class="btn">Watch Tutorial</div>
+            </div>
+
+            <!-- HTML -->
+            <div class="card" onclick="window.open('https://www.youtube.com/watch?v=pQN-pnXPaVg', '_blank')">
+                <h3>HTML</h3>
+                <p>Build web pages from scratch.</p>
+                <div class="btn">Watch Tutorial</div>
+            </div>
+
+            <!-- CSS -->
+            <div class="card" onclick="window.open('https://www.youtube.com/watch?v=1Rs2ND1ryYc', '_blank')">
+                <h3>CSS</h3>
+                <p>Design beautiful websites.</p>
+                <div class="btn">Watch Tutorial</div>
+            </div>
+
+            <!-- SQL -->
+            <div class="card" onclick="window.open('https://www.youtube.com/watch?v=HXV3zeQKqGY', '_blank')">
+                <h3>SQL</h3>
+                <p>Learn database management.</p>
+                <div class="btn">Watch Tutorial</div>
+            </div>
+
+            <!-- Data Structures -->
+            <div class="card" onclick="window.open('https://www.youtube.com/watch?v=8hly31xKli0', '_blank')">
+                <h3>Data Structures</h3>
+                <p>Understand arrays, lists, trees, graphs and more.</p>
+                <div class="btn">Watch Tutorial</div>
+            </div>
+
+            <!-- Machine Learning -->
+            <div class="card" onclick="window.open('https://www.youtube.com/watch?v=Gv9_4yMHFhI', '_blank')">
+                <h3>Machine Learning</h3>
+                <p>Intro to ML algorithms with Python.</p>
+                <div class="btn">Watch Tutorial</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            © 2026 CARVIA Project | Learn Smart 🚀
+        </div>
+    </div>
+    </script>
+    <script src="backend.js"></script>
+</body>
+
+</html>
+
+

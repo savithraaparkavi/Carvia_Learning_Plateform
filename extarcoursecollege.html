@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Courses | Carvia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #F8FAFC;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --primary: #2563EB;
+            --text-main: #333;
+            --text-muted: #888;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Standard */
+        .sidebar {
+            width: 250px;
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.02);
+            padding: 20px;
+            border-right: 1px solid #eee;
+            position: fixed;
+            height: 100vh;
+            
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #888;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: #2563EB; color: #333;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 290px;
+            padding: 40px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 32px;
+        }
+
+        .header p {
+            color: #888;
+            margin: 0;
+        }
+
+        /* Glassmorphism Cards layout (Vertical) */
+        .course-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .course-card {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 15px;
+            padding: 25px;
+            
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .course-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--primary);
+            font-size: 22px;
+        }
+
+        .course-card p {
+            color: #888;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Detail View */
+        #detail-view {
+            display: none;
+        }
+
+        .back-btn {
+            background: #EFF6FF;
+            border: none;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: black;
+        }
+
+        .module-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .module-card {
+            background: rgba(30, 41, 59, 0.5);
+            border-left: 4px solid #A5B4FC;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .module-card h4 {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-video {
+            background: #ef4444;
+            color: #333;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .btn-video:hover {
+            background: #dc2626;
+        }
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .task-item {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #888;
+        }
+
+        .lab-card {
+            background: #000;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            margin-top: 20px;
+        }
+        
+        .progress-container {
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #EFF6FF;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Unified Sidebar -->
+    <nav class="sidebar">
+        <div class="logo">Carvia</div>
+        <a href="dashboardcollege.html" class="active">&#8592; Back to Dashboard</a>
+    </nav>
+
+    <div class="main-content">
+        <!-- List View -->
+        <div id="list-view">
+            <div class="header">
+                <h1>Advanced Premium Courses</h1>
+                <p>Select a track to start mastering your skills. (Stacked vertically as requested!)</p>
+            </div>
+            
+            <div class="course-list" id="course-container">
+            </div>
+        </div>
+
+        <!-- Detail View -->
+        <div id="detail-view">
+            <button class="back-btn" onclick="goBack()">&#8592; All Courses</button>
+            <div class="header">
+                <h1 id="course-title">Course Title</h1>
+                <p>Track your progress and access premium resources.</p>
+            </div>
+            
+            <div class="progress-container">
+                <div>Course Progress</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="module-list" id="module-container">
+                <!-- Modules injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const coursesData = [{"id": "course_0", "title": "Software Developer Mastery", "modules": [{"title": "Watch Full Advanced Tutorial", "video": "https://www.youtube.com/watch?v=XBu54nfzxAQ", "tasks": []}, {"title": "Complete Learning Path", "video": null, "tasks": ["Programming Fundamentals (C / Python / Java)", "Data Structures & Algorithms (Arrays, Trees, Graphs)", "Object-Oriented Programming (OOP Concepts)", "Web Development (HTML, CSS, JavaScript)", "Backend Development (Node.js / Java / Python)", "Database Management (SQL & NoSQL)", "Version Control (Git & GitHub)", "APIs & RESTful Services", "Software Development Lifecycle (SDLC)", "System Design Basics", "Cloud Computing (AWS / Azure / GCP)", "DevOps Fundamentals", "Testing & Debugging Techniques", "Real-world Project Development"]}, {"title": "Advanced Level Skills", "video": null, "tasks": ["System Design (Scalable & Distributed Systems)", "Design Patterns (Singleton, MVC, Factory)", "Performance Optimization Techniques", "Security Best Practices (Authentication, Encryption)", "CI/CD Pipelines (Automation)", "Microservices Architecture", "Containerization (Docker & Kubernetes basics)", "Cloud Deployment Strategies", "High Availability Systems", "Open Source Contributions"]}, {"title": "Career Growth Strategy", "video": null, "tasks": ["Build 3\u20135 strong real-world projects", "Maintain GitHub portfolio", "Practice coding daily (DSA)", "Participate in hackathons", "Learn one tech stack deeply", "Prepare for technical interviews"]}], "code_lab": null, "portfolio": null}, {"id": "course_1", "title": "Frontend Developer", "modules": [{"title": "HTML Mastery", "video": "https://www.youtube.com/watch?v=pQN-pnXPaVg", "tasks": []}, {"title": "CSS Mastery", "video": "https://www.youtube.com/watch?v=1Rs2ND1ryYc", "tasks": []}, {"title": "JavaScript Mastery", "video": "https://www.youtube.com/watch?v=W6NZfCO5SIk", "tasks": []}, {"title": "React Mastery", "video": "https://www.youtube.com/watch?v=bMknfKXIFA8", "tasks": []}, {"title": "Real Projects", "video": "https://www.youtube.com/watch?v=Ke90Tje7VS0", "tasks": []}], "code_lab": null, "portfolio": null}, {"id": "course_2", "title": "Backend Developer", "modules": [{"title": "Node.js Backend", "video": "https://www.youtube.com/watch?v=Oe421EPjeBE", "tasks": []}, {"title": "Java Backend", "video": "https://www.youtube.com/watch?v=vtPkZShrvXQ", "tasks": []}, {"title": "Python Backend", "video": "https://www.youtube.com/watch?v=Z1RJmh_OqeA", "tasks": []}, {"title": "Databases", "video": "https://www.youtube.com/watch?v=HXV3zeQKqGY", "tasks": []}, {"title": "API Development", "video": "https://www.youtube.com/watch?v=GZvSYJDk-us", "tasks": []}], "code_lab": "2+2", "portfolio": "Backend Developer Portfolio\n\nSkills:\n- Node.js / Java / Python\n- REST APIs\n- Databases (SQL & NoSQL)\n- Authentication & Security\n\nProjects:\n- API Development\n- Database Systems\n- Scalable Backend Apps\n\nTools:\n- GitHub\n- Docker (Basics)\n- Cloud (AWS)"}, {"id": "course_3", "title": "Mobile App Developer", "modules": [{"title": "Android Development", "video": "https://www.youtube.com/watch?v=fis26HvvDII", "tasks": []}, {"title": "Flutter Development", "video": "https://www.youtube.com/watch?v=VPvVD8t02U8", "tasks": []}, {"title": "React Native", "video": "https://www.youtube.com/watch?v=0-S5a0eXPoc", "tasks": []}, {"title": "UI/UX Design", "video": "https://www.youtube.com/watch?v=3Y0kq9XvG8g", "tasks": []}, {"title": "Real App Projects", "video": "https://www.youtube.com/watch?v=1gDhl4leEzA", "tasks": []}], "code_lab": "10+5", "portfolio": "Mobile App Developer Portfolio\n\nSkills:\n- Android (Kotlin)\n- Flutter / Dart\n- React Native\n- REST API Integration\n- UI/UX Design\n\nProjects:\n- Mobile Apps (Android & Cross-platform)\n- API-based Apps\n- UI Clone Apps\n\nTools:\n- Android Studio\n- VS Code\n- Firebase\n- GitHub"}, {"id": "course_4", "title": "Data Analyst", "modules": [{"title": "Excel for Data Analysis", "video": "https://www.youtube.com/watch?v=Vl0H-qTclOg", "tasks": []}, {"title": "SQL for Data Analysis", "video": "https://www.youtube.com/watch?v=HXV3zeQKqGY", "tasks": []}, {"title": "Python for Data Analysis", "video": "https://www.youtube.com/watch?v=r-uOLxNrNk8", "tasks": []}, {"title": "Data Visualization", "video": "https://www.youtube.com/watch?v=Oej2bqS6YvI", "tasks": []}, {"title": "Real Projects", "video": "https://www.youtube.com/watch?v=GPVsHOlRBBI", "tasks": []}], "code_lab": "5*10", "portfolio": "Data Analyst Portfolio\n\nSkills:\n- Excel (Advanced)\n- SQL (Joins, Queries)\n- Python (Pandas, NumPy)\n- Data Visualization (Power BI / Tableau)\n\nProjects:\n- Data Cleaning\n- Dashboard Creation\n- Business Insights Analysis\n\nTools:\n- Excel\n- Power BI\n- Python\n- SQL"}, {"id": "course_5", "title": "ML Engineer", "modules": [{"title": "Python for ML", "video": "https://www.youtube.com/watch?v=_uQrJ0TkZlc", "tasks": []}, {"title": "Math for ML", "video": "https://www.youtube.com/watch?v=aircAruvnKk", "tasks": []}, {"title": "Machine Learning", "video": "https://www.youtube.com/watch?v=7eh4d6sabA0", "tasks": []}, {"title": "Deep Learning", "video": "https://www.youtube.com/watch?v=tPYj3fFJGjk", "tasks": []}, {"title": "ML Projects", "video": "https://www.youtube.com/watch?v=8ext9G7xspg", "tasks": []}], "code_lab": "10*10", "portfolio": "Machine Learning Engineer Portfolio\n\nSkills:\n- Python (Advanced)\n- Machine Learning (Scikit-learn)\n- Deep Learning (TensorFlow / PyTorch)\n- Data Preprocessing & Feature Engineering\n\nProjects:\n- House Price Prediction\n- Image Classification (CNN)\n- NLP Chatbot\n- Recommendation System\n\nTools:\n- Python\n- Jupyter Notebook\n- TensorFlow / PyTorch\n- Git & GitHub"}, {"id": "course_6", "title": "AI Engineer", "modules": [{"title": "Python for AI", "video": "https://www.youtube.com/watch?v=_uQrJ0TkZlc", "tasks": []}, {"title": "Machine Learning", "video": "https://www.youtube.com/watch?v=7eh4d6sabA0", "tasks": []}, {"title": "Deep Learning", "video": "https://www.youtube.com/watch?v=tPYj3fFJGjk", "tasks": []}, {"title": "Natural Language Processing", "video": "https://www.youtube.com/watch?v=8ext9G7xspg", "tasks": []}, {"title": "Generative AI", "video": "https://www.youtube.com/watch?v=JTxsNm9IdYU", "tasks": []}, {"title": "AI Projects", "video": "https://www.youtube.com/watch?v=5NgNicANyqM", "tasks": []}], "code_lab": "20+20", "portfolio": "AI Engineer Portfolio\n\nSkills:\n- Python (Advanced)\n- Machine Learning\n- Deep Learning (CNN, RNN)\n- NLP (Transformers)\n- Generative AI (LLMs)\n\nProjects:\n- Chatbot (AI Assistant)\n- Image Generator\n- Sentiment Analysis System\n- Recommendation Engine\n\nTools:\n- Python\n- TensorFlow / PyTorch\n- OpenAI APIs\n- Hugging Face"}, {"id": "course_7", "title": "UI Designer", "modules": [{"title": "UI Design Basics", "video": "https://www.youtube.com/watch?v=3Yc7t4fKZp8", "tasks": []}, {"title": "Figma Mastery", "video": "https://www.youtube.com/watch?v=FTFaQWZBqQ8", "tasks": []}, {"title": "UX Design", "video": "https://www.youtube.com/watch?v=Ovj4hFxko7c", "tasks": []}, {"title": "Design Systems", "video": "https://www.youtube.com/watch?v=wc5krC28ynQ", "tasks": []}, {"title": "UI Projects", "video": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU", "tasks": []}], "code_lab": "Design a modern login page...", "portfolio": "UI Designer Portfolio\n\nSkills:\n- UI Design Principles\n- Figma & Prototyping\n- UX Research Basics\n- Wireframing & Design Systems\n\nProjects:\n- Mobile App UI Design\n- Website Redesign\n- Dashboard UI\n- Design System Creation\n\nTools:\n- Figma\n- Adobe XD\n- Canva\n- Photoshop"}, {"id": "course_8", "title": "UX Designer", "modules": [{"title": "UX Design Basics", "video": "https://www.youtube.com/watch?v=Ovj4hFxko7c", "tasks": []}, {"title": "User Research", "video": "https://www.youtube.com/watch?v=8pC0kz6h9uA", "tasks": []}, {"title": "Wireframing", "video": "https://www.youtube.com/watch?v=FTFaQWZBqQ8", "tasks": []}, {"title": "Usability Testing", "video": "https://www.youtube.com/watch?v=9vM4p9NN0Ts", "tasks": []}, {"title": "UX Projects", "video": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU", "tasks": []}], "code_lab": "Design user flow for a food delivery app...", "portfolio": "UX Designer Portfolio\n\nSkills:\n- User Research\n- Wireframing & Prototyping\n- Usability Testing\n- Interaction Design\n\nProjects:\n- Mobile App UX Case Study\n- Website Redesign\n- User Journey Mapping\n- Usability Testing Report\n\nTools:\n- Figma\n- Adobe XD\n- Miro\n- Notion"}, {"id": "course_9", "title": "System Administrator", "modules": [{"title": "Linux Administration", "video": "https://www.youtube.com/watch?v=IVquJh3DXUA", "tasks": []}, {"title": "Networking", "video": "https://www.youtube.com/watch?v=qiQR5rTSshw", "tasks": []}, {"title": "Server Management", "video": "https://www.youtube.com/watch?v=QF6M8c3v0cU", "tasks": []}, {"title": "Cloud Computing", "video": "https://www.youtube.com/watch?v=ulprqHHWlng", "tasks": []}, {"title": "Security", "video": "https://www.youtube.com/watch?v=inWWhr5tnEA", "tasks": []}, {"title": "Projects", "video": "https://www.youtube.com/watch?v=3c-iBn73dDE", "tasks": []}], "code_lab": "ls", "portfolio": "System Administrator Portfolio\n\nSkills:\n- Linux Administration\n- Networking (TCP/IP, DNS)\n- Server Management\n- Cloud (AWS Basics)\n- Security Monitoring\n\nProjects:\n- Web Server Setup (Apache/Nginx)\n- Network Configuration\n- Cloud Deployment\n- Log Monitoring System\n\nTools:\n- Linux\n- AWS\n- Docker\n- Bash Scripting"}, {"id": "course_10", "title": "Network Engineer", "modules": [{"title": "Networking Basics", "video": "https://www.youtube.com/watch?v=qiQR5rTSshw", "tasks": []}, {"title": "Protocols", "video": "https://www.youtube.com/watch?v=3QhU9jd03a0", "tasks": []}, {"title": "Routing & Switching", "video": "https://www.youtube.com/watch?v=QKfk7YFILws", "tasks": []}, {"title": "Network Security", "video": "https://www.youtube.com/watch?v=inWWhr5tnEA", "tasks": []}, {"title": "Projects", "video": "https://www.youtube.com/watch?v=3c-iBn73dDE", "tasks": []}], "code_lab": "ping 8.8.8.8", "portfolio": "Network Engineer Portfolio\n\nSkills:\n- Networking Fundamentals\n- TCP/IP & Protocols\n- Routing & Switching\n- Network Security\n\nProjects:\n- LAN/WAN Setup\n- Router Configuration\n- Firewall Setup\n- Network Monitoring\n\nTools:\n- Cisco Packet Tracer\n- Wireshark\n- Linux Networking\n- GNS3"}, {"id": "course_11", "title": "Cloud Engineer", "modules": [], "code_lab": null, "portfolio": null}];
+
+        function renderList() {
+            const container = document.getElementById('course-container');
+            container.innerHTML = '';
+            
+            coursesData.forEach((course) => {
+                const card = document.createElement('div');
+                card.className = 'course-card';
+                card.onclick = () => showCourse(course.id);
+                
+                let numModules = course.modules ? course.modules.length : 0;
+                
+                card.innerHTML = `
+                    <h3>${course.title}</h3>
+                    <p>${numModules} Modules available</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showCourse(id) {
+            document.getElementById('list-view').style.display = 'none';
+            document.getElementById('detail-view').style.display = 'block';
+            
+            const course = coursesData.find(c => c.id === id);
+            document.getElementById('course-title').innerText = course.title;
+            
+            const container = document.getElementById('module-container');
+            container.innerHTML = '';
+            
+            if (course.modules) {
+                course.modules.forEach((mod, modIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'module-card';
+                    
+                    let vidHtml = '';
+                    if (mod.video) {
+                        vidHtml = `<a href="${mod.video}" target="_blank" class="btn-video">▶ Watch Video</a>`;
+                    }
+                    
+                    let tasksHtml = '';
+                    if (mod.tasks && mod.tasks.length > 0) {
+                        mod.tasks.forEach((task, taskIdx) => {
+                            const taskId = `${course.id}_${modIdx}_${taskIdx}`;
+                            let checked = localStorage.getItem(taskId) === 'true' ? 'checked' : '';
+                            tasksHtml += `
+                                <div class="task-item">
+                                    <input type="checkbox" id="${taskId}" onchange="updateProgress('${course.id}')" ${checked}>
+                                    <label for="${taskId}">${task}</label>
+                                </div>
+                            `;
+                        });
+                    } else {
+                        tasksHtml = `<div class="task-item">No tasks for this module.</div>`;
+                    }
+                    
+                    card.innerHTML = `
+                        <h4>${mod.title} ${vidHtml}</h4>
+                        <div class="task-list">${tasksHtml}</div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+            
+            if (course.code_lab || course.portfolio) {
+                const extra = document.createElement('div');
+                extra.className = 'lab-card';
+                
+                let extraHtml = '<h4>Tools</h4>';
+                if (course.code_lab) {
+                    extraHtml += `<p style="color:var(--text-muted)"><strong>Code Lab:</strong> ${course.code_lab}</p>`;
+                }
+                if (course.portfolio) {
+                    // Truncate portfolio for display 
+                    extraHtml += `<p style="color:var(--text-muted)"><strong>Portfolio template available</strong></p>`;
+                }
+                extra.innerHTML = extraHtml;
+                container.appendChild(extra);
+            }
+            
+            updateProgress(course.id);
+        }
+
+        function updateProgress(courseId) {
+            const course = coursesData.find(c => c.id === courseId);
+            let totalTasks = 0;
+            let completedTasks = 0;
+            
+            if (!course.modules) return;
+            
+            course.modules.forEach((mod, modIdx) => {
+                if (mod.tasks) {
+                    mod.tasks.forEach((task, taskIdx) => {
+                        totalTasks++;
+                        const taskId = `${course.id}_${modIdx}_${taskIdx}`;
+                        const checkbox = document.getElementById(taskId);
+                        if (checkbox) {
+                            localStorage.setItem(taskId, checkbox.checked);
+                            if (checkbox.checked) completedTasks++;
+                        } else {
+                            if (localStorage.getItem(taskId) === 'true') completedTasks++;
+                        }
+                    });
+                }
+            });
+            
+            const percent = totalTasks === 0 ? 100 : (completedTasks / totalTasks) * 100;
+            document.getElementById('progress-fill').style.width = percent + '%';
+        }
+
+        function goBack() {
+            document.getElementById('list-view').style.display = 'block';
+            document.getElementById('detail-view').style.display = 'none';
+        }
+
+        // Init
+        renderList();
+    </script>
+
+    <!-- AI Chat Widget -->
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+</html>
+
+
+

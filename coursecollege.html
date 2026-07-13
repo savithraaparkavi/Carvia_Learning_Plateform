@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARVIA Advanced Learning Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #F8FAFC;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --primary: #2563EB;
+            --text-main: #333;
+            --text-muted: #888;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 240px;
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.02);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: fixed;
+            height: 100vh;
+            border-right: 1px solid #eee;
+        }
+
+        .sidebar .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #6366F1;
+            text-align: center;
+            margin-bottom: 20px;
+            
+            letter-spacing: 2px;
+        }
+
+        .sidebar a {
+            color: #555;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.02);
+            color: #6366F1;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 290px;
+            padding: 40px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            text-align: left;
+            padding: 20px 0;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .header-sub {
+            color: #888;
+            margin-top: -10px;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        /* Glowy Cards */
+        .card {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.2), 0 0 40px rgba(14, 165, 233, 0.1) inset;
+            border: 1px solid #eee;
+            
+        }
+
+        /* Glow Colors */
+        .card:nth-child(odd) {
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+        }
+
+        .card:nth-child(even) {
+            box-shadow: 0 0 15px rgba(167, 139, 250, 0.3);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            opacity: 0.7;
+            margin-top: auto;
+        }
+    </style>
+
+    <script>
+        // COURSE LINKS (BEST FREE RESOURCES)
+        let courses = {
+            html: "https://www.w3schools.com/html/",
+            css: "https://www.w3schools.com/css/",
+            js: "https://www.w3schools.com/js/",
+            c: "https://www.w3schools.com/c/",
+            cpp: "https://www.w3schools.com/cpp/",
+            java: "https://www.w3schools.com/java/",
+            python: "https://www.w3schools.com/python/",
+            sql: "https://www.w3schools.com/sql/"
+        };
+
+        // Backend API integration
+        const API_BASE = 'http://localhost:5000/api';
+
+        // Load courses and progress on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCourses();
+            loadUserProgress();
+        });
+
+        async function loadCourses() {
+            try {
+                const response = await fetch(`${API_BASE}/courses/all`);
+                if (response.ok) {
+                    const coursesData = await response.json();
+                    renderCourses(coursesData);
+                } else {
+                    // Use fallback static courses
+                    renderStaticCourses();
+                }
+            } catch (error) {
+                console.log('Courses API not available, using static courses:', error);
+                renderStaticCourses();
+            }
+        }
+
+        async function loadUserProgress() {
+            try {
+                const userId = localStorage.getItem('userId') || 'guest';
+                const response = await fetch(`${API_BASE}/progress/user/${userId}`);
+                if (response.ok) {
+                    const progress = await response.json();
+                    updateProgressIndicators(progress);
+                }
+            } catch (error) {
+                console.log('Progress loading failed:', error);
+            }
+        }
+
+        function renderCourses(coursesData) {
+            const grid = document.querySelector('.grid');
+            grid.innerHTML = '';
+
+            coursesData.forEach(course => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => enrollCourse(course.id, course.title);
+                card.innerHTML = `
+                    <div class="course-icon">${getCourseIcon(course.title)}</div>
+                    <div class="course-title">${course.title}</div>
+                    <div class="course-meta">${course.duration || 'Self-paced'} • ${course.level || 'All levels'}</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderStaticCourses() {
+            // Keep existing static courses as fallback
+            const grid = document.querySelector('.grid');
+            grid.innerHTML = `
+                <div class="card" onclick="openCourse('html')">🌐 HTML</div>
+                <div class="card" onclick="openCourse('css')">🎨 CSS</div>
+                <div class="card" onclick="openCourse('js')">⚡ JavaScript</div>
+                <div class="card" onclick="openCourse('c')">💻 C</div>
+                <div class="card" onclick="openCourse('cpp')">⚙ C++</div>
+                <div class="card" onclick="openCourse('java')">☕ Java</div>
+                <div class="card" onclick="openCourse('python')">🐍 Python</div>
+                <div class="card" onclick="openCourse('sql')">🗄 SQL</div>
+            `;
+        }
+
+        function getCourseIcon(title) {
+            const icons = {
+                'HTML': '🌐',
+                'CSS': '🎨',
+                'JavaScript': '⚡',
+                'C': '💻',
+                'C++': '⚙',
+                'Java': '☕',
+                'Python': '🐍',
+                'SQL': '🗄'
+            };
+            return icons[title] || '📚';
+        }
+
+        function updateProgressIndicators(progress) {
+            // Update progress bars based on user progress
+            document.querySelectorAll('.progress-fill').forEach(fill => {
+                const courseName = fill.closest('.card').textContent.trim();
+                const courseProgress = progress[courseName] || 0;
+                fill.style.width = `${courseProgress}%`;
+            });
+        }
+
+        async function enrollCourse(courseId, courseTitle) {
+            try {
+                const userId = localStorage.getItem('userId') || 'guest';
+                const response = await fetch(`${API_BASE}/courses/enroll`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(localStorage.getItem('token') && {
+                            'Authorization': `Bearer ${localStorage.getItem('token')}`
+                        })
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        courseId: courseId,
+                        courseTitle: courseTitle
+                    })
+                });
+
+                if (response.ok) {
+                    alert(`Successfully enrolled in ${courseTitle}!`);
+                    // Open course in new tab
+                    openCourse(courseTitle.toLowerCase());
+                } else {
+                    // Fallback to opening course directly
+                    openCourse(courseTitle.toLowerCase());
+                }
+            } catch (error) {
+                console.log('Enrollment failed, opening course directly:', error);
+                openCourse(courseTitle.toLowerCase());
+            }
+        }
+
+        // OPEN COURSE (existing function with fallback)
+        function openCourse(name) {
+            const courses = {
+                'html': 'https://www.w3schools.com/html/',
+                'css': 'https://www.w3schools.com/css/',
+                'js': 'https://www.w3schools.com/js/',
+                'javascript': 'https://www.w3schools.com/js/',
+                'c': 'https://www.w3schools.com/c/',
+                'cpp': 'https://www.w3schools.com/cpp/',
+                'c++': 'https://www.w3schools.com/cpp/',
+                'java': 'https://www.w3schools.com/java/',
+                'python': 'https://www.w3schools.com/python/',
+                'sql': 'https://www.w3schools.com/sql/'
+            };
+
+            window.open(courses[name] || 'https://www.w3schools.com/', "_blank");
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">Carvia</div>
+        <a href="dashboardcollege.html">🏠 Dashboard</a>
+        <a href="homepage.html">Home</a>
+        <a href="careerguidancecollege.html">Career Guidance</a>
+        <a href="resumecollege.html">Resume Builder</a>
+        <a href="#" class="active">📚 Course</a>
+        <a href="quizzescollege.html">Quiz</a>
+        <a href="tutorialcollege.html">Tutorial</a>
+        <a href="debugcollege.html">Debug</a>
+        <a href="progresscollege.html">Progress</a>
+        <a href="interviewcollege.html">Interview</a>
+        <a href="projectcollege.html">Project</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">🚀 Advanced Learning Hub</div>
+        <div class="header-sub">Master your programming skills directly from top verified resources.</div>
+
+        <div class="grid">
+            <div class="card" onclick="openCourse('html')">🌐 HTML</div>
+            <div class="card" onclick="openCourse('css')">🎨 CSS</div>
+            <div class="card" onclick="openCourse('js')">⚡ JavaScript</div>
+            <div class="card" onclick="openCourse('c')">💻 C</div>
+            <div class="card" onclick="openCourse('cpp')">⚙ C++</div>
+            <div class="card" onclick="openCourse('java')">☕ Java</div>
+            <div class="card" onclick="openCourse('python')">🐍 Python</div>
+            <div class="card" onclick="openCourse('sql')">🗄 SQL</div>
+        </div>
+
+        <div class="footer">
+            <p>Carvia Premium Education Gateway</p>
+        </div>
+    </div>
+
+    <!-- AI Chat Widget -->
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+
+</html>
+
+

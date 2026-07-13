@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Interview | Carvia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        :root { --bg-dark: #F8FAFC; --bg-card:rgba(30,41,59,0.7); --primary: #2563EB; --text-main: #333; --text-muted: #888; }
+        body { margin:0; font-family:'Inter',sans-serif; background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px; color: #333; display:flex; min-height:100vh; }
+        .sidebar { width:250px; background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.02); padding:20px; border-right: 1px solid #eee; position:fixed; height:100vh; backdrop-filter:blur(10px); display:flex; flex-direction:column; gap:15px; }
+        .sidebar .logo { font-size:24px; font-weight:bold; color:var(--primary); text-align:center; letter-spacing:2px; margin-bottom:10px; }
+        .sidebar a { display:block; color: #888; text-decoration:none; padding:12px 15px; border-radius:8px; transition:all 0.3s; }
+        .sidebar a:hover,.sidebar a.active { background: #2563EB; color: #333; font-weight:600; }
+        
+        .main-content { margin-left:290px; padding:40px; flex:1; max-width: 1000px; }
+        h1 { font-size:30px; margin-bottom:8px; }
+        .subtitle { color: #888; margin-bottom:30px; }
+        
+        .interview-box { background: #FFFFFF; border: 1px solid #E0E7FF; border-radius:15px; padding:35px; backdrop-filter:blur(10px); box-shadow:0 0 15px rgba(34,211,238,0.1); }
+        .label { font-size: 14px; color: #888; margin-bottom: 5px; display: block; font-weight: 500; }
+        
+        .input-group { margin-bottom: 25px; }
+        select, input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #CBD5E1; background: rgba(255,255,255,0.8); color: #333; font-family: 'Inter', sans-serif; font-size: 15px; box-sizing: border-box; }
+        select:focus, input:focus { outline: none; border-color: var(--primary); }
+        select option { background: #fff; color: #333; }
+        
+        .start-btn { background: #2563EB; color: #333; border:none; padding:15px 30px; border-radius:10px; font-family:'Inter',sans-serif; font-size:16px; font-weight:600; cursor:pointer; width: 100%; transition:0.3s; margin-top: 10px; }
+        .start-btn:hover { background: #1D4ED8; transform:translateY(-2px); box-shadow:0 5px 15px rgba(56,189,248,0.3); }
+
+        #active-interview { display: none; }
+        .video-container { width: 100%; height: 400px; background: black; border-radius: 12px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border: 1px solid #CBD5E1; }
+        .camera-feed { font-size: 18px; color: #888; }
+        .controls { display: flex; gap: 15px; justify-content: center; margin-bottom: 30px; }
+        .ctrl-btn { padding: 12px 20px; border-radius: 8px; font-family: 'Inter', sans-serif; font-weight: 500; cursor: pointer; border: none; transition: 0.3s; }
+        .btn-end { background: #ef4444; color: #333; }
+        .btn-end:hover { background: #dc2626; }
+        .btn-next { background: #2563EB; color: #333; }
+        .btn-next:hover { background: #1D4ED8; }
+        
+        .question-box { background: rgba(99,102,241,0.08); border-left: 4px solid #A5B4FC; padding: 20px; border-radius: 0 10px 10px 0; margin-bottom: 20px; }
+        .q-text { font-size: 18px; font-weight: 500; margin-bottom: 5px; }
+        
+        #results-view { display: none; }
+        .result-card { background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; border-radius: 15px; padding: 30px; text-align: center; }
+        .score { font-size: 48px; font-weight: 700; color: #10b981; margin: 15px 0; }
+        .feedback { color: #888; margin-bottom: 20px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<nav class="sidebar">
+    <div class="logo">Carvia</div>
+    <a id="backBtn" href="dashboardcollege.html" class="active">&#8592; Back to Dashboard</a>
+</nav>
+
+<div class="main-content">
+    <div id="setup-view">
+        <h1>🎙️ Mock Interview</h1>
+        <p class="subtitle">Prepare for jobs and internships with our AI-powered mock interviews.</p>
+        
+        <div class="interview-box">
+            <div class="input-group">
+                <label class="label">Target Role / Designation</label>
+                <input type="text" id="role" placeholder="e.g. Software Engineer, Machine Learning Intern">
+            </div>
+            
+            <div class="input-group">
+                <label class="label">Experience Level</label>
+                <select id="level">
+                    <option value="intern">Internship / Fresher (0 years)</option>
+                    <option value="junior">Junior (1-3 years)</option>
+                    <option value="mid">Mid-Level (3-5 years)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label class="label">Interview Type</label>
+                <select id="type">
+                    <option value="technical">Technical / Coding</option>
+                    <option value="hr">HR / Behavioral</option>
+                    <option value="system">System Design</option>
+                    <option value="mixed">Mixed (Technical + HR)</option>
+                </select>
+            </div>
+            
+            <button class="start-btn" onclick="startInterview()">Start AI Interview</button>
+        </div>
+    </div>
+
+    <div id="active-interview">
+        <h1>🎙️ AI Interview in Progress</h1>
+        <p class="subtitle" id="interview-role"></p>
+        
+        <div class="video-container">
+            <div class="camera-feed">📷 Requesting Camera Permissions...</div>
+        </div>
+        
+        <div class="question-box">
+            <div style="color: var(--primary); font-size: 14px; font-weight: 600; margin-bottom: 5px;" id="q-counter">Question 1 of 5</div>
+            <div class="q-text" id="current-question">"Can you tell me about yourself and your background in software development?"</div>
+        </div>
+        
+        <div class="controls">
+            <button class="ctrl-btn btn-end" onclick="endInterview()">End Interview</button>
+            <button class="ctrl-btn btn-next" onclick="nextQuestion()" id="nxt-btn">Record Answer & Next</button>
+            <button class="ctrl-btn btn-next" onclick="generateResults()" id="finish-btn" style="display:none; background:#10b981; color: #333;">Finish Interview</button>
+        </div>
+    </div>
+    
+    <div id="results-view">
+        <h1>📊 Interview Report</h1>
+        <p class="subtitle">Detailed analysis of your mock interview performance.</p>
+        
+        <div class="result-card">
+            <h3>Overall Performance Score</h3>
+            <div class="score">85<span style="font-size: 20px; color:var(--text-muted)">/100</span></div>
+            <p class="feedback">You showed strong technical knowledge and spoke confidently. Your answers to the behavioral questions were well-structured using the STAR method.</p>
+            
+            <div style="text-align: left; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">Areas of Improvement:</h4>
+                <ul style="color: #888; line-height: 1.8; padding-left: 20px;">
+                    <li>Try to maintain better eye contact with the camera.</li>
+                    <li>Elaborate more on the specific technologies used in your projects.</li>
+                    <li>Reduce filler words like "um" and "like".</li>
+                </ul>
+            </div>
+            
+            <button class="start-btn" style="max-width: 250px; margin-top: 30px;" onclick="location.reload()">Take Another Interview</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        "Tell me about a challenging technical problem you solved recently.",
+        "How do you handle disagreements with team members or managers?",
+        "Describe your experience with version control and CI/CD pipelines.",
+        "Where do you see yourself in the next 3 to 5 years in this career?"
+    ];
+    let qIndex = 0;
+
+    function startInterview() {
+        const role = document.getElementById('role').value || "Software Engineer";
+        document.getElementById('interview-role').textContent = "Role: " + role;
+        
+        document.getElementById('setup-view').style.display = 'none';
+        document.getElementById('active-interview').style.display = 'block';
+        
+        setTimeout(() => {
+            document.querySelector('.camera-feed').textContent = "📷 Camera Active (Mock)";
+            document.querySelector('.camera-feed').style.color = "#10b981";
+        }, 1500);
+    }
+    
+    function nextQuestion() {
+        if (qIndex < questions.length) {
+            document.getElementById('current-question').textContent = '"' + questions[qIndex] + '"';
+            qIndex++;
+            document.getElementById('q-counter').textContent = `Question ${qIndex + 1} of ${questions.length + 1}`;
+            
+            if (qIndex === questions.length) {
+                document.getElementById('nxt-btn').style.display = 'none';
+                document.getElementById('finish-btn').style.display = 'block';
+            }
+        }
+    }
+    
+    function endInterview() {
+        if(confirm("Are you sure you want to end the interview early?")) {
+            generateResults();
+        }
+    }
+    
+    function generateResults() {
+        document.getElementById('active-interview').style.display = 'none';
+        document.getElementById('results-view').style.display = 'block';
+    }
+</script>
+    <script src="backend.js"></script>
+</body>
+</html>
+
+

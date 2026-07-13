@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug & Tutorials | Carvia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.02);
+            padding: 20px;
+            border-right: 1px solid #eee;
+            position: fixed;
+            top: 0; left: 0;
+        }
+
+        .sidebar h2 { color: #6366F1; margin-bottom: 30px; font-size: 22px; }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #444;
+            padding: 10px 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: #EFF6FF;
+            color: #6366F1;
+            font-weight: 600;
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            margin-left: 220px;
+            padding: 25px 30px;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 { color: #6366F1; font-size: 22px; }
+
+        .topbar .user-tag {
+            background: rgba(255,255,255,0.8);
+            
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-size: 14px;
+            color: #444;
+            border: 1px solid #eee;
+        }
+
+        /* HERO */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 30px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #C7D2FE, #FBCFE8);
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .hero h2 { font-size: 22px; color: #3730A3; margin-bottom: 6px; }
+        .hero p { color: #4338CA; font-size: 14px; }
+        .hero-icon { font-size: 72px; opacity: 0.5; }
+
+        /* PANEL */
+        .panel {
+            background: #FFFFFF;
+            
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            max-width: 700px;
+        }
+
+        .panel h3 { color: #6366F1; margin-bottom: 18px; font-size: 16px; }
+
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            background: rgba(255,255,255,0.8);
+            color: #333;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 15px;
+            transition: 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        select:focus { border-color: #A5B4FC; box-shadow: 0 0 0 3px rgba(165,180,252,0.2); }
+        select option { background: #fff; color: #333; }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #CBD5E1;
+            margin: 22px 0;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #6366F1, #A78BFA);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 5px;
+        }
+
+        .action-btn:hover {
+            box-shadow: 0 6px 20px rgba(99,102,241,0.35);
+            transform: translateY(-2px);
+        }
+
+        /* QUICK-ACCESS CARDS */
+        .section-title { font-size: 16px; font-weight: 600; color: #3730A3; margin-bottom: 15px; }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            padding: 18px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(99,102,241,0.15); }
+        .card .icon { font-size: 26px; margin-bottom: 8px; }
+        .card h4 { color: #3730A3; font-size: 13px; }
+
+        /* VIDEO */
+        .video-wrap {
+            background: #FFFFFF;
+            
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .video-wrap h3 { color: #6366F1; margin-bottom: 15px; font-size: 16px; }
+
+        #videoContainer iframe {
+            width: 100%;
+            max-width: 700px;
+            height: 380px;
+            border-radius: 14px;
+            border: none;
+        }
+
+        #videoContainer p { color: #94a3b8; font-size: 14px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🚀 Carvia</h2>
+        <a href="dashboardfreshers.html">🏠 Dashboard</a>
+        <a href="careerguidancefreshers.html">🎯 Career Guidance</a>
+        <a href="coursefreshers.html">📚 Courses</a>
+        <a href="quizzfreshers.html">❓ Quiz</a>
+        <a href="tutorialfreshers.html">🎓 Tutorial</a>
+        <a href="debugfreshers.html" class="active">🐛 Debug</a>
+        <a href="progressfreshers.html">📈 Progress</a>
+        <a href="interviewfreshers.html">🎤 Interview</a>
+        <a href="jobalertsfreshers.html">🔔 Job Alerts</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <h1>🐛 Debug &amp; Tutorials</h1>
+            <span class="user-tag">👤 Fresher</span>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+            <div>
+                <h2>Code. Debug. Grow. 💡</h2>
+                <p>Launch compilers, explore domains, and learn from video tutorials</p>
+            </div>
+            <div class="hero-icon">💻</div>
+        </div>
+
+        <!-- QUICK ACCESS CARDS -->
+        <p class="section-title">⚡ Quick Launch</p>
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🐍</div>
+                <h4>Python</h4>
+            </div>
+            <div class="card">
+                <div class="icon">☕</div>
+                <h4>Java</h4>
+            </div>
+            <div class="card">
+                <div class="icon">🌐</div>
+                <h4>JavaScript</h4>
+            </div>
+            <div class="card">
+                <div class="icon">🗄️</div>
+                <h4>SQL</h4>
+            </div>
+            <div class="card">
+                <div class="icon">⚙️</div>
+                <h4>C / C++</h4>
+            </div>
+        </div>
+
+        <!-- COMPILER PANEL -->
+        <div class="panel">
+            <h3>💻 Select Programming Language</h3>
+            <select id="language">
+                <option value="">-- Select Language --</option>
+                <option value="python">Python</option>
+                <option value="c">C</option>
+                <option value="cpp">C++</option>
+                <option value="java">Java</option>
+                <option value="js">JavaScript</option>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="sql">SQL</option>
+                <option value="php">PHP</option>
+                <option value="go">Go</option>
+                <option value="ruby">Ruby</option>
+                <option value="swift">Swift</option>
+                <option value="kotlin">Kotlin</option>
+                <option value="rust">Rust</option>
+            </select>
+            <button class="action-btn" onclick="openCompiler()">▶ Open Compiler</button>
+
+            <hr class="divider">
+
+            <h3>🌐 Select Domain</h3>
+            <select id="domain">
+                <option value="">-- Select Domain --</option>
+                <option value="ml">Machine Learning</option>
+                <option value="cloud">Cloud Computing</option>
+                <option value="iot">IoT</option>
+                <option value="cyber">Cybersecurity</option>
+                <option value="fullstack">Full Stack</option>
+                <option value="datascience">Data Science</option>
+            </select>
+            <button class="action-btn" onclick="openDomain()">🚀 Open Domain Tool &amp; Tutorial</button>
+        </div>
+
+        <!-- VIDEO SECTION -->
+        <div class="video-wrap">
+            <h3>📺 Video Tutorial</h3>
+            <div id="videoContainer">
+                <p>Select a domain above to load its tutorial video.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const compilerLinks = {
+            python: "https://www.programiz.com/python-programming/online-compiler",
+            c: "https://www.programiz.com/c-programming/online-compiler",
+            cpp: "https://www.programiz.com/cpp-programming/online-compiler",
+            java: "https://www.programiz.com/java-programming/online-compiler",
+            js: "https://www.programiz.com/javascript/online-compiler",
+            html: "https://www.programiz.com/html/online-compiler",
+            css: "https://www.programiz.com/css/online-compiler",
+            sql: "https://www.programiz.com/sql/online-compiler",
+            php: "https://www.programiz.com/php/online-compiler",
+            go: "https://www.programiz.com/go/online-compiler",
+            ruby: "https://www.programiz.com/ruby/online-compiler",
+            swift: "https://www.programiz.com/swift/online-compiler",
+            kotlin: "https://www.programiz.com/kotlin/online-compiler",
+            rust: "https://www.programiz.com/rust/online-compiler"
+        };
+
+        const domainLinks = {
+            ml: "https://colab.research.google.com",
+            cloud: "https://aws.amazon.com/free",
+            iot: "https://www.tinkercad.com",
+            cyber: "https://tryhackme.com",
+            fullstack: "https://codepen.io",
+            datascience: "https://www.kaggle.com"
+        };
+
+        const domainVideos = {
+            ml: "https://www.youtube.com/embed/inN8seMm7UI",
+            cloud: "https://www.youtube.com/embed/ulprqHHWlng",
+            iot: "https://www.youtube.com/embed/0rV9h2Z5k6c",
+            cyber: "https://www.youtube.com/embed/2TofunAI6fU",
+            fullstack: "https://www.youtube.com/embed/zJSY8tbf_ys",
+            datascience: "https://www.youtube.com/embed/r-uOLxNrNk8"
+        };
+
+        function openCompiler() {
+            const lang = document.getElementById("language").value;
+            if (!lang) { alert("Please select a language"); return; }
+            window.open(compilerLinks[lang], "_blank");
+        }
+
+        function openDomain() {
+            const domain = document.getElementById("domain").value;
+            if (!domain) { alert("Please select a domain"); return; }
+            window.open(domainLinks[domain], "_blank");
+            document.getElementById("videoContainer").innerHTML =
+                `<iframe src="${domainVideos[domain]}" frameborder="0" allowfullscreen></iframe>`;
+        }
+    </script>
+
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+</html>

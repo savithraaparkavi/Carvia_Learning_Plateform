@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carvia Dashboard - College Student</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F8FAFC, #E0E7FF);
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0, 0, 0, 0.02);
+            padding: 20px;
+            border-right: 1px solid #eee;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            color: #6366F1;
+            margin-bottom: 30px;
+            font-size: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #444;
+            padding: 10px 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-size: 18px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #E0E7FF;
+            color: #6366F1;
+            font-weight: 600;
+        }
+
+        .main {
+            flex: 1;
+            margin-left: 220px;
+            padding: 25px 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            color: #6366F1;
+            font-size: 30px;
+        }
+
+        .logout-btn {
+            padding: 9px 20px;
+            background: #6366F1;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #4F46E5;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 32px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #C7D2FE, #FBCFE8);
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            color: #3730A3;
+            margin-bottom: 6px;
+        }
+
+        .hero p {
+            color: #4338CA;
+            font-size: 18px;
+        }
+
+        .hero-icon {
+            font-size: 76px;
+            opacity: 0.5;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #3730A3;
+            margin-bottom: 15px;
+        }
+
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.15);
+        }
+
+        .stat-card .icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card h4 {
+            color: #3730A3;
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        .stat-card .value {
+            font-size: 30px;
+            font-weight: 700;
+            color: #6366F1;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.15);
+        }
+
+        .card .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .card h4 {
+            color: #3730A3;
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .points-panel {
+            background: #FFFFFF;
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .points-panel h3 {
+            color: #6366F1;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .points-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+        }
+
+        .points-item {
+            background: rgba(99, 102, 241, 0.06);
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 17px;
+            color: #444;
+            text-align: center;
+        }
+
+        .points-item span {
+            display: block;
+            font-size: 28px;
+            font-weight: 700;
+            color: #6366F1;
+            margin-top: 4px;
+        }
+
+        .progress-section {
+            background: #FFFFFF;
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .progress-section h3 {
+            color: #6366F1;
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .prog-item {
+            margin-bottom: 14px;
+        }
+
+        .prog-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 17px;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .bar {
+            height: 10px;
+            background: #E0E7FF;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #A5B4FC, #6366F1);
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .quick-btn {
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: #2563EB;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .quick-btn:hover {
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .notif-card {
+            background: #FFFFFF;
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .notif-card h3 {
+            color: #6366F1;
+            margin-bottom: 14px;
+            font-size: 18px;
+        }
+
+        .notif-item {
+            padding: 12px 15px;
+            background: rgba(99, 102, 241, 0.06);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 17px;
+            color: #444;
+            border-left: 4px solid #A5B4FC;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 17px;
+            padding: 20px 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2> Carvia</h2>
+        <a href="homepage.html"> Home</a>
+        <a href="careerguidancecollege.html"> Career Guidance</a>
+        <a href="chatbotcollege.html"> AI Chatbot</a>
+        <a href="resumecollege.html"> Resume Builder</a>
+        <a href="coursecollege.html"> Course</a>
+        <a href="quizzescollege.html"> Quiz</a>
+        <a href="tutorialcollege.html"> Tutorial</a>
+        <a href="debugcollege.html"> Debug</a>
+        <a href="progresscollege.html"> Progress</a>
+        <a href="interviewcollege.html"> Interview</a>
+        <a href="projectcollege.html"> Project</a>
+    </div>
+
+    <div class="main">
+        <div class="topbar">
+            <h1> College Dashboard</h1>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="hero">
+            <div>
+                <h2 id="welcome">Welcome, Aspire! </h2>
+                <p>Build skills, ace interviews &amp; land your dream internship</p>
+            </div>
+            <div class="hero-icon"></div>
+        </div>
+
+        <p class="section-title"> Performance Summary</p>
+        <div class="stat-cards">
+            <div class="stat-card">
+                <div class="icon"></div>
+                <h4>Points</h4>
+                <div class="value" id="points">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon"></div>
+                <h4>Streak</h4>
+                <div class="value" id="streakCount">0 days</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon"></div>
+                <h4>Level</h4>
+                <div class="value" id="userLevel">1</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon"></div>
+                <h4>Skill</h4>
+                <div class="value" style="font-size: 17px;margin-top:5px" id="skill">Intermediate</div>
+            </div>
+        </div>
+
+        <p class="section-title"> Main Features</p>
+        <div class="cards">
+            <a class="card" href="extarcoursecollege.html">
+                <div class="icon"></div>
+                <h4>Advanced Courses</h4>
+                <p>AI, ML, Web &amp; App Dev</p>
+            </a>
+            <a class="card" href="quizzescollege.html">
+                <div class="icon"></div>
+                <h4>Quizzes</h4>
+                <p>Solve problems</p>
+            </a>
+            <a class="card" href="resumecollege.html">
+                <div class="icon"></div>
+                <h4>Resume</h4>
+                <p>Internship-ready resume</p>
+            </a>
+            <a class="card" href="interviewcollege.html">
+                <div class="icon"></div>
+                <h4>Interview</h4>
+                <p>Mock interviews for jobs</p>
+            </a>
+            <a class="card" href="projectcollege.html">
+                <div class="icon"></div>
+                <h4>Projects</h4>
+                <p>Real-world projects</p>
+            </a>
+            <a class="card" href="progresscollege.html">
+                <div class="icon"></div>
+                <h4>Skills</h4>
+                <p>Track your progress</p>
+            </a>
+            <a class="card" href="careerguidance.html">
+                <div class="icon"></div>
+                <h4>Career Guidance</h4>
+                <p>AI career advice</p>
+            </a>
+            <a class="card" href="debugcollege.html">
+                <div class="icon"></div>
+                <h4>Debug</h4>
+                <p>Compile and run code</p>
+            </a>
+        </div>
+
+        <div class="points-panel">
+            <h3> Gamification &amp; Points</h3>
+            <div class="points-grid">
+                <div class="points-item"> Quizzes<span id="quizPoints">0</span></div>
+                <div class="points-item"> Courses<span id="coursePoints">0</span></div>
+                <div class="points-item"> Assignments<span id="assignmentPoints">0</span></div>
+                <div class="points-item"> Projects<span id="projectPoints">0</span></div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h3> Progress Tracking</h3>
+            <div class="prog-item">
+                <div class="prog-label"><span>Courses Completed</span><span id="coursePct">0/8</span></div>
+                <div class="bar">
+                    <div class="bar-fill" style="width:37%"></div>
+                </div>
+            </div>
+            <div class="prog-item">
+                <div class="prog-label"><span>Quiz Score</span><span>0%</span></div>
+                <div class="bar">
+                    <div class="bar-fill" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="prog-item">
+                <div class="prog-label"><span>Project Score</span><span>0%</span></div>
+                <div class="bar">
+                    <div class="bar-fill" style="width:0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <p class="section-title"> Quick Actions</p>
+        <div class="quick-actions">
+            <button class="quick-btn" onclick="window.location.href='coursecollege.html'"> Start Learning</button>
+            <button class="quick-btn" onclick="window.location.href='quizzescollege.html'"> Take Quiz</button>
+            <button class="quick-btn" onclick="window.location.href='resumecollege.html'"> Improve Resume</button>
+            <button class="quick-btn" onclick="window.location.href='projectcollege.html'"> Start Project</button>
+        </div>
+
+        <div class="notif-card">
+            <h3> Notifications</h3>
+            <div class="notif-item"> New advanced AI course available!</div>
+            <div class="notif-item"> Internship opportunities updated</div>
+            <div class="notif-item"> AI Tip: Start building mini projects for internships</div>
+        </div>
+
+        <div class="footer">© 2026 Carvia </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        document.addEventListener('DOMContentLoaded', () => { loadDashboardData(); loadUserProfile(); });
+
+        async function loadDashboardData() {
+            const userId = localStorage.getItem('carvia_user_id') || 'guest';
+            try {
+                const r = await fetch(`${API_BASE}/progress/user/${userId}`);
+                if (r.ok) { const d = await r.json(); updateProgressDisplay(d); }
+                await loadUserPoints();
+            } catch (e) { loadDemoData(); }
+        }
+
+        async function loadUserPoints() {
+            try {
+                const userId = localStorage.getItem('userId') || 'guest';
+                const token = localStorage.getItem('token');
+                const r = await fetch(`${API_BASE}/points/user/${userId}`, { headers: token ? { 'Authorization': `Bearer ${token}` } : {} });
+                if (r.ok) { const d = await r.json(); updatePointsDisplay(d); } else loadDemoPoints();
+            } catch (e) { loadDemoPoints(); }
+        }
+
+        function updatePointsDisplay(d) {
+            document.getElementById('points').textContent = d.totalPoints || 0;
+            document.getElementById('userLevel').textContent = d.level || 1;
+            document.getElementById('quizPoints').textContent = d.pointsBreakdown?.quizzes || 0;
+            document.getElementById('coursePoints').textContent = d.pointsBreakdown?.courses || 0;
+            document.getElementById('assignmentPoints').textContent = d.pointsBreakdown?.assignments || 0;
+            document.getElementById('projectPoints').textContent = d.pointsBreakdown?.projects || 0;
+            const s = d.streak?.currentStreak || 0;
+            document.getElementById('streakCount').textContent = `${s} day${s !== 1 ? 's' : ''}`;
+        }
+
+        function loadDemoPoints() {
+            document.getElementById('points').textContent = '2,450';
+            document.getElementById('userLevel').textContent = '5';
+            document.getElementById('quizPoints').textContent = '1,200';
+            document.getElementById('coursePoints').textContent = '650';
+            document.getElementById('assignmentPoints').textContent = '400';
+            document.getElementById('projectPoints').textContent = '200';
+            document.getElementById('streakCount').textContent = '4 days';
+        }
+
+        async function loadUserProfile() {
+            try {
+                const user = JSON.parse(localStorage.getItem('carvia_user') || '{}');
+                if (user.name) document.getElementById('welcome').textContent = `Welcome, ${user.name}! `;
+            } catch (e) { }
+        }
+
+        function updateProgressDisplay(data) {
+            if (data.points !== undefined) document.getElementById('points').textContent = data.points;
+            if (data.skillLevel) document.getElementById('skill').textContent = data.skillLevel;
+            if (data.coursesCompleted !== undefined) document.getElementById('coursePct').textContent = `${data.coursesCompleted}/8`;
+        }
+
+        function loadDemoData() { loadDemoPoints(); }
+
+        function logout() {
+            if (confirm('Log out and return to the login page?')) {
+                ['carvia_token', 'carvia_user', 'carvia_user_id', 'token', 'user'].forEach(k => localStorage.removeItem(k));
+                window.location.href = 'signuplogin.html';
+            }
+        }
+    </script>
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,410 @@
+[
+  {
+    "id": "course_0",
+    "title": "Software Developer Mastery",
+    "modules": [
+      {
+        "title": "Watch Full Advanced Tutorial",
+        "video": "https://www.youtube.com/watch?v=XBu54nfzxAQ",
+        "tasks": []
+      },
+      {
+        "title": "Complete Learning Path",
+        "video": null,
+        "tasks": [
+          "Programming Fundamentals (C / Python / Java)",
+          "Data Structures & Algorithms (Arrays, Trees, Graphs)",
+          "Object-Oriented Programming (OOP Concepts)",
+          "Web Development (HTML, CSS, JavaScript)",
+          "Backend Development (Node.js / Java / Python)",
+          "Database Management (SQL & NoSQL)",
+          "Version Control (Git & GitHub)",
+          "APIs & RESTful Services",
+          "Software Development Lifecycle (SDLC)",
+          "System Design Basics",
+          "Cloud Computing (AWS / Azure / GCP)",
+          "DevOps Fundamentals",
+          "Testing & Debugging Techniques",
+          "Real-world Project Development"
+        ]
+      },
+      {
+        "title": "Advanced Level Skills",
+        "video": null,
+        "tasks": [
+          "System Design (Scalable & Distributed Systems)",
+          "Design Patterns (Singleton, MVC, Factory)",
+          "Performance Optimization Techniques",
+          "Security Best Practices (Authentication, Encryption)",
+          "CI/CD Pipelines (Automation)",
+          "Microservices Architecture",
+          "Containerization (Docker & Kubernetes basics)",
+          "Cloud Deployment Strategies",
+          "High Availability Systems",
+          "Open Source Contributions"
+        ]
+      },
+      {
+        "title": "Career Growth Strategy",
+        "video": null,
+        "tasks": [
+          "Build 3\u20135 strong real-world projects",
+          "Maintain GitHub portfolio",
+          "Practice coding daily (DSA)",
+          "Participate in hackathons",
+          "Learn one tech stack deeply",
+          "Prepare for technical interviews"
+        ]
+      }
+    ],
+    "code_lab": null,
+    "portfolio": null
+  },
+  {
+    "id": "course_1",
+    "title": "Frontend Developer",
+    "modules": [
+      {
+        "title": "HTML Mastery",
+        "video": "https://www.youtube.com/watch?v=pQN-pnXPaVg",
+        "tasks": []
+      },
+      {
+        "title": "CSS Mastery",
+        "video": "https://www.youtube.com/watch?v=1Rs2ND1ryYc",
+        "tasks": []
+      },
+      {
+        "title": "JavaScript Mastery",
+        "video": "https://www.youtube.com/watch?v=W6NZfCO5SIk",
+        "tasks": []
+      },
+      {
+        "title": "React Mastery",
+        "video": "https://www.youtube.com/watch?v=bMknfKXIFA8",
+        "tasks": []
+      },
+      {
+        "title": "Real Projects",
+        "video": "https://www.youtube.com/watch?v=Ke90Tje7VS0",
+        "tasks": []
+      }
+    ],
+    "code_lab": null,
+    "portfolio": null
+  },
+  {
+    "id": "course_2",
+    "title": "Backend Developer",
+    "modules": [
+      {
+        "title": "Node.js Backend",
+        "video": "https://www.youtube.com/watch?v=Oe421EPjeBE",
+        "tasks": []
+      },
+      {
+        "title": "Java Backend",
+        "video": "https://www.youtube.com/watch?v=vtPkZShrvXQ",
+        "tasks": []
+      },
+      {
+        "title": "Python Backend",
+        "video": "https://www.youtube.com/watch?v=Z1RJmh_OqeA",
+        "tasks": []
+      },
+      {
+        "title": "Databases",
+        "video": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+        "tasks": []
+      },
+      {
+        "title": "API Development",
+        "video": "https://www.youtube.com/watch?v=GZvSYJDk-us",
+        "tasks": []
+      }
+    ],
+    "code_lab": "2+2",
+    "portfolio": "Backend Developer Portfolio\n\nSkills:\n- Node.js / Java / Python\n- REST APIs\n- Databases (SQL & NoSQL)\n- Authentication & Security\n\nProjects:\n- API Development\n- Database Systems\n- Scalable Backend Apps\n\nTools:\n- GitHub\n- Docker (Basics)\n- Cloud (AWS)"
+  },
+  {
+    "id": "course_3",
+    "title": "Mobile App Developer",
+    "modules": [
+      {
+        "title": "Android Development",
+        "video": "https://www.youtube.com/watch?v=fis26HvvDII",
+        "tasks": []
+      },
+      {
+        "title": "Flutter Development",
+        "video": "https://www.youtube.com/watch?v=VPvVD8t02U8",
+        "tasks": []
+      },
+      {
+        "title": "React Native",
+        "video": "https://www.youtube.com/watch?v=0-S5a0eXPoc",
+        "tasks": []
+      },
+      {
+        "title": "UI/UX Design",
+        "video": "https://www.youtube.com/watch?v=3Y0kq9XvG8g",
+        "tasks": []
+      },
+      {
+        "title": "Real App Projects",
+        "video": "https://www.youtube.com/watch?v=1gDhl4leEzA",
+        "tasks": []
+      }
+    ],
+    "code_lab": "10+5",
+    "portfolio": "Mobile App Developer Portfolio\n\nSkills:\n- Android (Kotlin)\n- Flutter / Dart\n- React Native\n- REST API Integration\n- UI/UX Design\n\nProjects:\n- Mobile Apps (Android & Cross-platform)\n- API-based Apps\n- UI Clone Apps\n\nTools:\n- Android Studio\n- VS Code\n- Firebase\n- GitHub"
+  },
+  {
+    "id": "course_4",
+    "title": "Data Analyst",
+    "modules": [
+      {
+        "title": "Excel for Data Analysis",
+        "video": "https://www.youtube.com/watch?v=Vl0H-qTclOg",
+        "tasks": []
+      },
+      {
+        "title": "SQL for Data Analysis",
+        "video": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+        "tasks": []
+      },
+      {
+        "title": "Python for Data Analysis",
+        "video": "https://www.youtube.com/watch?v=r-uOLxNrNk8",
+        "tasks": []
+      },
+      {
+        "title": "Data Visualization",
+        "video": "https://www.youtube.com/watch?v=Oej2bqS6YvI",
+        "tasks": []
+      },
+      {
+        "title": "Real Projects",
+        "video": "https://www.youtube.com/watch?v=GPVsHOlRBBI",
+        "tasks": []
+      }
+    ],
+    "code_lab": "5*10",
+    "portfolio": "Data Analyst Portfolio\n\nSkills:\n- Excel (Advanced)\n- SQL (Joins, Queries)\n- Python (Pandas, NumPy)\n- Data Visualization (Power BI / Tableau)\n\nProjects:\n- Data Cleaning\n- Dashboard Creation\n- Business Insights Analysis\n\nTools:\n- Excel\n- Power BI\n- Python\n- SQL"
+  },
+  {
+    "id": "course_5",
+    "title": "ML Engineer",
+    "modules": [
+      {
+        "title": "Python for ML",
+        "video": "https://www.youtube.com/watch?v=_uQrJ0TkZlc",
+        "tasks": []
+      },
+      {
+        "title": "Math for ML",
+        "video": "https://www.youtube.com/watch?v=aircAruvnKk",
+        "tasks": []
+      },
+      {
+        "title": "Machine Learning",
+        "video": "https://www.youtube.com/watch?v=7eh4d6sabA0",
+        "tasks": []
+      },
+      {
+        "title": "Deep Learning",
+        "video": "https://www.youtube.com/watch?v=tPYj3fFJGjk",
+        "tasks": []
+      },
+      {
+        "title": "ML Projects",
+        "video": "https://www.youtube.com/watch?v=8ext9G7xspg",
+        "tasks": []
+      }
+    ],
+    "code_lab": "10*10",
+    "portfolio": "Machine Learning Engineer Portfolio\n\nSkills:\n- Python (Advanced)\n- Machine Learning (Scikit-learn)\n- Deep Learning (TensorFlow / PyTorch)\n- Data Preprocessing & Feature Engineering\n\nProjects:\n- House Price Prediction\n- Image Classification (CNN)\n- NLP Chatbot\n- Recommendation System\n\nTools:\n- Python\n- Jupyter Notebook\n- TensorFlow / PyTorch\n- Git & GitHub"
+  },
+  {
+    "id": "course_6",
+    "title": "AI Engineer",
+    "modules": [
+      {
+        "title": "Python for AI",
+        "video": "https://www.youtube.com/watch?v=_uQrJ0TkZlc",
+        "tasks": []
+      },
+      {
+        "title": "Machine Learning",
+        "video": "https://www.youtube.com/watch?v=7eh4d6sabA0",
+        "tasks": []
+      },
+      {
+        "title": "Deep Learning",
+        "video": "https://www.youtube.com/watch?v=tPYj3fFJGjk",
+        "tasks": []
+      },
+      {
+        "title": "Natural Language Processing",
+        "video": "https://www.youtube.com/watch?v=8ext9G7xspg",
+        "tasks": []
+      },
+      {
+        "title": "Generative AI",
+        "video": "https://www.youtube.com/watch?v=JTxsNm9IdYU",
+        "tasks": []
+      },
+      {
+        "title": "AI Projects",
+        "video": "https://www.youtube.com/watch?v=5NgNicANyqM",
+        "tasks": []
+      }
+    ],
+    "code_lab": "20+20",
+    "portfolio": "AI Engineer Portfolio\n\nSkills:\n- Python (Advanced)\n- Machine Learning\n- Deep Learning (CNN, RNN)\n- NLP (Transformers)\n- Generative AI (LLMs)\n\nProjects:\n- Chatbot (AI Assistant)\n- Image Generator\n- Sentiment Analysis System\n- Recommendation Engine\n\nTools:\n- Python\n- TensorFlow / PyTorch\n- OpenAI APIs\n- Hugging Face"
+  },
+  {
+    "id": "course_7",
+    "title": "UI Designer",
+    "modules": [
+      {
+        "title": "UI Design Basics",
+        "video": "https://www.youtube.com/watch?v=3Yc7t4fKZp8",
+        "tasks": []
+      },
+      {
+        "title": "Figma Mastery",
+        "video": "https://www.youtube.com/watch?v=FTFaQWZBqQ8",
+        "tasks": []
+      },
+      {
+        "title": "UX Design",
+        "video": "https://www.youtube.com/watch?v=Ovj4hFxko7c",
+        "tasks": []
+      },
+      {
+        "title": "Design Systems",
+        "video": "https://www.youtube.com/watch?v=wc5krC28ynQ",
+        "tasks": []
+      },
+      {
+        "title": "UI Projects",
+        "video": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
+        "tasks": []
+      }
+    ],
+    "code_lab": "Design a modern login page...",
+    "portfolio": "UI Designer Portfolio\n\nSkills:\n- UI Design Principles\n- Figma & Prototyping\n- UX Research Basics\n- Wireframing & Design Systems\n\nProjects:\n- Mobile App UI Design\n- Website Redesign\n- Dashboard UI\n- Design System Creation\n\nTools:\n- Figma\n- Adobe XD\n- Canva\n- Photoshop"
+  },
+  {
+    "id": "course_8",
+    "title": "UX Designer",
+    "modules": [
+      {
+        "title": "UX Design Basics",
+        "video": "https://www.youtube.com/watch?v=Ovj4hFxko7c",
+        "tasks": []
+      },
+      {
+        "title": "User Research",
+        "video": "https://www.youtube.com/watch?v=8pC0kz6h9uA",
+        "tasks": []
+      },
+      {
+        "title": "Wireframing",
+        "video": "https://www.youtube.com/watch?v=FTFaQWZBqQ8",
+        "tasks": []
+      },
+      {
+        "title": "Usability Testing",
+        "video": "https://www.youtube.com/watch?v=9vM4p9NN0Ts",
+        "tasks": []
+      },
+      {
+        "title": "UX Projects",
+        "video": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
+        "tasks": []
+      }
+    ],
+    "code_lab": "Design user flow for a food delivery app...",
+    "portfolio": "UX Designer Portfolio\n\nSkills:\n- User Research\n- Wireframing & Prototyping\n- Usability Testing\n- Interaction Design\n\nProjects:\n- Mobile App UX Case Study\n- Website Redesign\n- User Journey Mapping\n- Usability Testing Report\n\nTools:\n- Figma\n- Adobe XD\n- Miro\n- Notion"
+  },
+  {
+    "id": "course_9",
+    "title": "System Administrator",
+    "modules": [
+      {
+        "title": "Linux Administration",
+        "video": "https://www.youtube.com/watch?v=IVquJh3DXUA",
+        "tasks": []
+      },
+      {
+        "title": "Networking",
+        "video": "https://www.youtube.com/watch?v=qiQR5rTSshw",
+        "tasks": []
+      },
+      {
+        "title": "Server Management",
+        "video": "https://www.youtube.com/watch?v=QF6M8c3v0cU",
+        "tasks": []
+      },
+      {
+        "title": "Cloud Computing",
+        "video": "https://www.youtube.com/watch?v=ulprqHHWlng",
+        "tasks": []
+      },
+      {
+        "title": "Security",
+        "video": "https://www.youtube.com/watch?v=inWWhr5tnEA",
+        "tasks": []
+      },
+      {
+        "title": "Projects",
+        "video": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+        "tasks": []
+      }
+    ],
+    "code_lab": "ls",
+    "portfolio": "System Administrator Portfolio\n\nSkills:\n- Linux Administration\n- Networking (TCP/IP, DNS)\n- Server Management\n- Cloud (AWS Basics)\n- Security Monitoring\n\nProjects:\n- Web Server Setup (Apache/Nginx)\n- Network Configuration\n- Cloud Deployment\n- Log Monitoring System\n\nTools:\n- Linux\n- AWS\n- Docker\n- Bash Scripting"
+  },
+  {
+    "id": "course_10",
+    "title": "Network Engineer",
+    "modules": [
+      {
+        "title": "Networking Basics",
+        "video": "https://www.youtube.com/watch?v=qiQR5rTSshw",
+        "tasks": []
+      },
+      {
+        "title": "Protocols",
+        "video": "https://www.youtube.com/watch?v=3QhU9jd03a0",
+        "tasks": []
+      },
+      {
+        "title": "Routing & Switching",
+        "video": "https://www.youtube.com/watch?v=QKfk7YFILws",
+        "tasks": []
+      },
+      {
+        "title": "Network Security",
+        "video": "https://www.youtube.com/watch?v=inWWhr5tnEA",
+        "tasks": []
+      },
+      {
+        "title": "Projects",
+        "video": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+        "tasks": []
+      }
+    ],
+    "code_lab": "ping 8.8.8.8",
+    "portfolio": "Network Engineer Portfolio\n\nSkills:\n- Networking Fundamentals\n- TCP/IP & Protocols\n- Routing & Switching\n- Network Security\n\nProjects:\n- LAN/WAN Setup\n- Router Configuration\n- Firewall Setup\n- Network Monitoring\n\nTools:\n- Cisco Packet Tracer\n- Wireshark\n- Linux Networking\n- GNS3"
+  },
+  {
+    "id": "course_11",
+    "title": "Cloud Engineer",
+    "modules": [],
+    "code_lab": null,
+    "portfolio": null
+  }
+]

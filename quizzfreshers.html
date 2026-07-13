@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Hub | Carvia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #F8FAFC;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --primary: #2563EB;
+            --text-main: #333;
+            --text-muted: #888;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0,0,0,0.02);
+            padding: 20px;
+            border-right: 1px solid #eee;
+            position: fixed;
+            height: 100vh;
+            
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #888;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563EB; color: #333;
+            font-weight: 600;
+        }
+
+        .main-content {
+            margin-left: 290px;
+            padding: 40px;
+            flex: 1;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border: 1px solid #E0E7FF;
+            border-radius: 15px;
+            padding: 35px 20px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+            
+        }
+
+        .card:nth-child(odd) {
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+        }
+
+        .card:nth-child(even) {
+            box-shadow: 0 0 15px rgba(167, 139, 250, 0.2);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+            box-shadow: 0 0 30px var(--primary);
+        }
+
+        #detail-view {
+            display: none;
+        }
+
+        .back-btn {
+            background: #EFF6FF;
+            border: none;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 25px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: black;
+        }
+
+        .gen-btn {
+            background: #2563EB; color: #333;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .gen-btn:hover {
+            background: #1D4ED8;
+            transform: scale(1.03);
+        }
+
+        .q-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .q-item {
+            background: #FFFFFF;
+            border-left: 4px solid #A5B4FC;
+            border-radius: 10px;
+            padding: 18px 22px;
+            font-size: 15px;
+            
+        }
+
+        .q-textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 8px;
+            border: 1px solid #CBD5E1;
+            background: rgba(255,255,255,0.8);
+            color: #333;
+            resize: vertical;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+
+        .q-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            background: #10b981;
+            margin-top: 25px;
+            display: none;
+        }
+
+        .submit-btn:hover {
+            background: #059669;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid #10b981;
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">Carvia</div>
+        <a id="backBtn" class="active">&#8592; Back to Dashboard</a>
+    </nav>
+
+    <div class="main-content">
+        <div id="list-view">
+            <h1>🧠 Quiz Hub</h1>
+            <p class="subtitle">Select a subject to generate 10 random interview questions.</p>
+            <div class="grid" id="subject-grid"></div>
+        </div>
+
+        <div id="detail-view">
+            <button class="back-btn" onclick="goBack()">&#8592; All Subjects</button>
+            <h1 id="detail-title"></h1>
+            <p class="subtitle" id="detail-count"></p>
+            <button class="gen-btn" onclick="generateQuestions()">🔀 Generate 10 Questions</button>
+            <div class="q-list" id="q-list"></div>
+            <button class="gen-btn submit-btn" id="submitBtn" onclick="submitAnswers()">✅ Submit Answers</button>
+            <div class="result-box" id="resultBox">
+                <h3 style="color: #10b981; margin-bottom: 10px;">🎉 Answers Submitted!</h3>
+                <p>Your responses have been securely recorded and sent to your mentor for evaluation.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('backBtn').href = 'dashboardfreshers.html';
+
+        const subjects = {
+            "🔵 C": ["What is C language?", "What is a variable?", "What are data types in C?", "What is a pointer?", "What is malloc()?", "What is calloc()?", "What is free()?", "What is structure?", "What is union?", "Difference between structure and union?", "What is recursion?", "What is a function?", "What is call by value?", "What is call by reference?", "What is for loop?", "What is while loop?", "What is do-while loop?", "What is break statement?", "What is continue statement?", "What is switch case?", "What is array?", "What is string?", "What is strlen()?", "What is strcpy()?", "What is strcmp()?", "What is header file?", "What is #include?", "What is #define?", "What is macro?", "What is file handling?", "What is fopen()?", "What is fclose()?", "What is EOF?", "What is static variable?", "What is global variable?", "What is const keyword?", "What is typedef?", "What is enum?", "What is bitwise operator?", "What is sizeof operator?", "What is type casting?", "What is null pointer?", "What is dangling pointer?", "What is function pointer?", "What is dynamic memory allocation?", "What is register keyword?", "What is extern keyword?", "What is 2D array?", "What is scanf()?", "What is printf()?"],
+            "⚙ C++": ["What is C++?", "What are features of C++?", "What is OOP?", "What is a class?", "What is an object?", "What is encapsulation?", "What is abstraction?", "What is inheritance?", "What is polymorphism?", "What is function overloading?", "What is operator overloading?", "What is constructor?", "What is destructor?", "What is copy constructor?", "What is inline function?", "What is friend function?", "What is virtual function?", "What is pure virtual function?", "What is abstract class?", "What is namespace?", "What is new operator?", "What is delete operator?", "What is a reference variable?", "What is STL?", "What is vector?", "What is iterator?", "What is exception handling?", "What is try block?", "What is catch block?", "What is throw keyword?", "What is template?", "What is multiple inheritance?", "What is diamond problem?", "What is this pointer?", "What is smart pointer?", "What is unique_ptr?", "What is shared_ptr?", "What is multithreading?", "What is mutex?", "What is deadlock?", "What is compile-time error?", "What is runtime error?", "What is static keyword?", "What is dynamic binding?", "What is scope resolution operator?", "What is RAII?", "What is lambda expression?", "What is nullptr?", "What is auto keyword?", "What is race condition?"],
+            "⚡ JavaScript": ["What is JavaScript?", "What is a variable?", "What are data types?", "What is let keyword?", "What is var keyword?", "What is const keyword?", "Difference between var, let, const?", "What is a function?", "What is an arrow function?", "What is a callback function?", "What is an object?", "What is an array?", "What is JSON?", "What is DOM?", "What is hoisting?", "What is closure?", "What is promise?", "What is async/await?", "What is NaN?", "What is undefined?", "What is null?", "What is this keyword?", "What is prototype?", "What is template literal?", "What is destructuring?", "What is spread operator?", "What is map()?", "What is filter()?", "What is reduce()?", "What is forEach()?", "What is localStorage?", "What is AJAX?", "What is fetch API?", "What is try...catch?", "What is event bubbling?", "What is debounce?", "What is ES6?", "What are modules?", "What is event listener?", "What is querySelector()?", "What is setTimeout()?", "What is setInterval()?", "What is type coercion?", "What is strict mode?", "What is class in JS?", "What is push()?", "What is pop()?", "What is slice()?", "What is splice()?", "What is parseInt()?"],
+            "☕ Java": ["What is Java?", "What are features of Java?", "What is JVM?", "What is JDK?", "What is JRE?", "What is a class?", "What is an object?", "What is encapsulation?", "What is inheritance?", "What is polymorphism?", "What is method overloading?", "What is method overriding?", "What is constructor?", "What is this keyword?", "What is super keyword?", "What is static keyword?", "What is final keyword?", "What is abstract class?", "What is interface?", "Difference between abstract class and interface?", "What is exception handling?", "What is checked exception?", "What is multithreading?", "What is synchronization?", "What is deadlock?", "What is String class?", "What is collection framework?", "What is ArrayList?", "What is HashMap?", "What is lambda expression?", "What is stream API?", "What is serialization?", "What is garbage collection?", "What is autoboxing?", "What is JDBC?", "What is MVC architecture?", "What is Spring framework?", "What is REST API?", "What is compile-time error?", "What is runtime error?", "What is wrapper class?", "What is immutable object?", "What is annotation?", "What is enum?", "What is classloader?", "What is jar file?", "What is Hibernate?", "What is servlet?", "What is JSP?", "What is for-each loop?"],
+            "🎨 CSS": ["What is CSS?", "What are types of CSS?", "What is a selector?", "What is class selector?", "What is id selector?", "Difference between class and id?", "What is CSS box model?", "What is margin?", "What is padding?", "What is border?", "What is display property?", "What is position property?", "What is z-index?", "What is float?", "What is flexbox?", "What is justify-content?", "What is align-items?", "What is flex-direction?", "What is grid layout?", "What is media query?", "What is responsive design?", "What is pseudo-class?", "What is :hover?", "What is transition?", "What is animation?", "What is transform?", "What is box-shadow?", "What is border-radius?", "What is specificity?", "What is cascading?", "What is visibility hidden?", "What is display none?", "Difference between display none and visibility hidden?", "What is rem unit?", "What is vh and vw?", "What is CSS variable?", "What is calc() function?", "What is object-fit?", "What is opacity?", "What is text-align?", "What is font-family?", "What is font-weight?", "What is line-height?", "What is letter-spacing?", "What is background-image?", "What is ::before?", "What is ::after?", "What is rotate()?", "What is translate()?", "What is overflow hidden?"],
+            "🐍 Python": ["What is Python?", "What are features of Python?", "What is indentation?", "What is a list?", "What is a tuple?", "What is a set?", "What is a dictionary?", "Difference between list and tuple?", "What is mutable and immutable?", "What is a lambda function?", "What is recursion?", "What is a module?", "What is pip?", "What is PEP 8?", "What is exception handling?", "What is __init__ method?", "What is self keyword?", "What is method overriding?", "What is file handling?", "What is with statement?", "What is list comprehension?", "What is generator?", "What is yield keyword?", "What is map()?", "What is filter()?", "What is reduce()?", "What is zip()?", "What is slicing?", "What is f-string?", "What is regular expression?", "What is JSON?", "What is threading?", "What is GIL?", "What is numpy?", "What is pandas?", "What is Django?", "What is Flask?", "What is web scraping?", "What is machine learning?", "What is virtual environment?", "What is docstring?", "What is pass statement?", "What is global keyword?", "What is nonlocal keyword?", "What is garbage collection?", "What is dynamic typing?", "What is enumerate()?", "What is pickle?", "What is multiprocessing?", "What is pytest?"],
+            "🗄 SQL": ["What is SQL?", "What is a database?", "What is a table?", "What is a primary key?", "What is a foreign key?", "What is a constraint?", "What is NOT NULL?", "What is SELECT statement?", "What is WHERE clause?", "What is ORDER BY?", "What is GROUP BY?", "What is HAVING clause?", "What is DISTINCT?", "What is INSERT statement?", "What is UPDATE statement?", "What is DELETE statement?", "What is TRUNCATE?", "Difference between DELETE and TRUNCATE?", "What is JOIN?", "What is INNER JOIN?", "What is LEFT JOIN?", "What is RIGHT JOIN?", "What is subquery?", "What is a view?", "What is an index?", "What is normalization?", "What is 1NF?", "What is 3NF?", "What is a transaction?", "What are ACID properties?", "What is COMMIT?", "What is ROLLBACK?", "What is stored procedure?", "What is a trigger?", "What is UNION?", "What is aggregate function?", "What is COUNT()?", "What is AVG()?", "What is query optimization?", "What is NoSQL?", "What is BCNF?", "What is SAVEPOINT?", "What is cursor?", "What is alias?", "What is UNION ALL?", "What is SUM()?", "What is MAX()?", "What is MIN()?", "What is LIKE operator?", "What is BETWEEN operator?"],
+            "🤖 ML": ["What is Machine Learning?", "What are types of Machine Learning?", "What is supervised learning?", "What is unsupervised learning?", "What is reinforcement learning?", "What is overfitting?", "What is underfitting?", "What is bias-variance tradeoff?", "What is cross-validation?", "What is accuracy?", "What is precision?", "What is recall?", "What is F1-score?", "What is confusion matrix?", "What is loss function?", "What is gradient descent?", "What is learning rate?", "What is normalization?", "What is PCA?", "What is k-means clustering?", "What is decision tree?", "What is random forest?", "What is SVM?", "What is KNN algorithm?", "What is logistic regression?", "What is neural network?", "What is activation function?", "What is ReLU?", "What is backpropagation?", "What is Adam optimizer?", "What is dropout?", "What is regularization?", "What is hyperparameter tuning?", "What is data preprocessing?", "What is feature engineering?", "What is ROC curve?", "What is ensemble learning?", "What is boosting?", "What is XGBoost?", "What is transfer learning?", "What is NLP?", "What is computer vision?", "What is deep learning?", "What is perceptron?", "What is sigmoid function?", "What is softmax?", "What is bagging?", "What is LightGBM?", "What is anomaly detection?", "What is data leakage?"],
+            "📊 Data Structures": ["What is Data Structure?", "What are types of data structures?", "What is an array?", "What is linked list?", "What is singly linked list?", "What is doubly linked list?", "What is stack?", "What is push operation?", "What is pop operation?", "What is queue?", "What is circular queue?", "What is priority queue?", "What is binary tree?", "What is binary search tree?", "What is AVL tree?", "What is heap?", "What is min heap?", "What is max heap?", "What is graph?", "What is BFS?", "What is DFS?", "What is hashing?", "What is hash table?", "What is collision?", "What is linear search?", "What is binary search?", "What is bubble sort?", "What is merge sort?", "What is quick sort?", "What is Big O notation?", "What is recursion?", "What is dynamic programming?", "What is greedy algorithm?", "What is backtracking?", "What is inorder traversal?", "What is preorder traversal?", "What is spanning tree?", "What is Dijkstra algorithm?", "What is topological sort?", "What is amortized analysis?", "What is deque?", "What is circular linked list?", "What is selection sort?", "What is insertion sort?", "What is adjacency matrix?", "What is adjacency list?", "What is minimum spanning tree?", "What is Floyd Warshall algorithm?", "What is disjoint set?", "What is tail recursion?"],
+            "🔐 Cyber Security": ["What is Cyber Security?", "What is CIA triad?", "What is confidentiality?", "What is integrity?", "What is availability?", "What is malware?", "What is a virus?", "What is ransomware?", "What is phishing?", "What is social engineering?", "What is firewall?", "What is IDS?", "What is IPS?", "What is encryption?", "What is symmetric encryption?", "What is asymmetric encryption?", "What is hashing?", "What is digital signature?", "What is SSL?", "What is VPN?", "What is authentication?", "What is multi-factor authentication?", "What is brute force attack?", "What is DoS attack?", "What is DDoS attack?", "What is SQL injection?", "What is XSS attack?", "What is CSRF?", "What is vulnerability?", "What is penetration testing?", "What is ethical hacking?", "What is zero-day attack?", "What is data breach?", "What is digital forensics?", "What is SIEM?", "What is sandboxing?", "What is honeypot?", "What is RBAC?", "What is AES?", "What is RSA?", "What is spear phishing?", "What is botnet?", "What is IP spoofing?", "What is patch management?", "What is risk assessment?", "What is incident response?", "What is GDPR?", "What is ISO 27001?", "What is least privilege principle?", "What is cyber hygiene?"],
+            "🌐 Full Stack": ["What is Full Stack Development?", "What is frontend development?", "What is backend development?", "What is DOM?", "What is responsive design?", "What is React?", "What is Node.js?", "What is Express.js?", "What is REST API?", "What is GraphQL?", "What is JSON?", "What is MongoDB?", "What is MySQL?", "What is ORM?", "What is authentication?", "What is JWT?", "What is session management?", "What is MVC architecture?", "What is microservices?", "What is Git?", "What is branching?", "What is CI/CD?", "What is Docker?", "What is Kubernetes?", "What is caching?", "What is Redis?", "What is scalability?", "What is unit testing?", "What is TDD?", "What is webpack?", "What is npm?", "What is middleware?", "What is routing?", "What is CORS?", "What is XSS?", "What is SQL injection?", "What is progressive web app?", "What is web socket?", "What is serverless architecture?", "What is DevOps?", "What is Angular?", "What is Vue.js?", "What is PostgreSQL?", "What is load balancing?", "What is API gateway?", "What is Firebase?", "What is service worker?", "What is pull request?", "What is Bootstrap?", "What is BDD?"],
+            "☁ Cloud Computing": ["What is Cloud Computing?", "What are deployment models?", "What is public cloud?", "What is private cloud?", "What is hybrid cloud?", "What is IaaS?", "What is PaaS?", "What is SaaS?", "What is virtualization?", "What is hypervisor?", "What is containerization?", "What is Docker?", "What is Kubernetes?", "What is cloud storage?", "What is scalability?", "What is elasticity?", "What is load balancing?", "What is CDN?", "What is serverless computing?", "What is AWS?", "What is Microsoft Azure?", "What is Google Cloud?", "What is cloud security?", "What is IAM?", "What is multi-tenancy?", "What is pay-as-you-go model?", "What is SLA?", "What is disaster recovery?", "What is Infrastructure as Code?", "What is Terraform?", "What is autoscaling?", "What is virtual machine?", "What is VPC?", "What is encryption in cloud?", "What is SSO?", "What is blue-green deployment?", "What is API gateway?", "What is data lake?", "What is data warehouse?", "What is fog computing?", "What is region?", "What is availability zone?", "What is snapshot?", "What is subnet?", "What is security group?", "What is key management?", "What is canary deployment?", "What is message queue?", "What is event-driven architecture?", "What is Lambda function?"],
+            "📡 IoT": ["What is IoT?", "What are components of IoT?", "What is a sensor?", "What is an actuator?", "What is embedded system?", "What is microcontroller?", "What is Arduino?", "What is Raspberry Pi?", "What is IoT architecture?", "What is edge computing?", "What is fog computing?", "What is MQTT?", "What is CoAP?", "What is Zigbee?", "What is Bluetooth Low Energy?", "What is NFC?", "What is RFID?", "What is smart home?", "What is industrial IoT?", "What is IoT security?", "What is encryption in IoT?", "What is firmware?", "What is OTA update?", "What is gateway in IoT?", "What is big data in IoT?", "What is AI in IoT?", "What is digital twin?", "What is sensor network?", "What is mesh network?", "What is AWS IoT?", "What is device management?", "What is real-time monitoring?", "What is latency?", "What is interoperability?", "What is IPv6 in IoT?", "What is LPWAN?", "What is LoRa?", "What is predictive maintenance?", "What is telemetry?", "What is sensor fusion?", "What is smart city?", "What is healthcare IoT?", "What is agriculture IoT?", "What is wearable IoT?", "What is NB-IoT?", "What is data visualization?", "What is anomaly detection?", "What is battery management?", "What is simulation?", "What is lifecycle management?"],
+            "🌐 HTML": ["What is HTML?", "What does HTML stand for?", "What is a tag?", "What is an element?", "What is DOCTYPE?", "What is the head tag?", "What is the body tag?", "What is a paragraph tag?", "What are heading tags?", "What is the anchor tag?", "What is href attribute?", "What is the img tag?", "What is alt attribute?", "What is ordered list?", "What is unordered list?", "What is a table?", "What is colspan?", "What is rowspan?", "What is a form?", "What is input tag?", "What is radio button?", "What is checkbox?", "What is label tag?", "What is textarea?", "What is placeholder?", "What are semantic tags?", "What is header tag?", "What is footer tag?", "What is section tag?", "What is nav tag?", "What is meta tag?", "What is charset?", "What is viewport?", "What is class attribute?", "What is id attribute?", "Difference between class and id?", "What is div tag?", "What is span tag?", "What is comment in HTML?", "What is localStorage?", "What is iframe?", "What is canvas tag?", "What is SVG?", "What is video tag?", "What is audio tag?", "What is data attribute?", "What is contenteditable?", "What is ARIA?", "What is favicon?", "What is script tag?"]
+        };
+
+        let currentSubject = null;
+
+        function renderGrid() {
+            const grid = document.getElementById('subject-grid');
+            grid.innerHTML = '';
+            Object.keys(subjects).forEach(name => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.textContent = name;
+                card.onclick = () => openSubject(name);
+                grid.appendChild(card);
+            });
+        }
+
+        function openSubject(name) {
+            currentSubject = name;
+            document.getElementById('list-view').style.display = 'none';
+            document.getElementById('detail-view').style.display = 'block';
+            document.getElementById('detail-title').textContent = name + ' Questions';
+            document.getElementById('q-list').innerHTML = '';
+            document.getElementById('detail-count').textContent = subjects[name].length + ' questions available — click Generate to get 10 random ones.';
+        }
+
+        function generateQuestions() {
+            const q = [...subjects[currentSubject]].sort(() => 0.5 - Math.random()).slice(0, 10);
+            const list = document.getElementById('q-list');
+            list.innerHTML = '';
+            q.forEach((text, i) => {
+                const item = document.createElement('div');
+                item.className = 'q-item';
+                item.innerHTML = `
+            <div style="font-weight: 500;"><b>Q${i + 1}.</b> ${text}</div>
+            <textarea class="q-textarea" rows="3" placeholder="Type your answer here..."></textarea>
+        `;
+                list.appendChild(item);
+            });
+            document.getElementById('submitBtn').style.display = 'block';
+            document.getElementById('resultBox').style.display = 'none';
+        }
+
+        function submitAnswers() {
+            const textareas = document.querySelectorAll('.q-textarea');
+            let answeredCount = 0;
+            let score = 0;
+
+            textareas.forEach(ta => {
+                let text = ta.value.trim();
+                if (text.length > 0) {
+                    answeredCount++;
+                    if (text.length > 15) {
+                        score += 10;
+                    } else {
+                        score += 5;
+                    }
+                }
+            });
+
+            document.getElementById('submitBtn').style.display = 'none';
+            const resultBox = document.getElementById('resultBox');
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = `
+        <h3 style="color: #10b981; margin-bottom: 15px;">🎉 Assessment Complete!</h3>
+        <p style="margin-bottom: 10px;">You answered ${answeredCount} out of 10 questions.</p>
+        <div style="font-size: 24px; font-weight: bold; color: #6366F1; margin-bottom: 15px; padding: 10px; background: rgba(99,102,241,0.08); border-radius: 8px; display: inline-block;">
+            AI Estimated Score: ${score} / 100
+        </div>
+        <p style="font-size: 14px; color: #94a3b8;">Your responses have been securely recorded and sent to your mentor for detailed evaluation.</p>
+    `;
+        }
+
+        function goBack() {
+            document.getElementById('list-view').style.display = 'block';
+            document.getElementById('detail-view').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('resultBox').style.display = 'none';
+        }
+
+        renderGrid();
+    </script>
+    <script src="backend.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carvia - Professional AI Career Guide</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #C7D2FE, #fff9fc);
+            background-image: radial-gradient(#d9e3ed 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #0F172A;
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 60px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 24px;
+            color: #311e37;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links a {
+            margin-left: 28px;
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2563EB;
+        }
+
+        .nav-links .btn-login {
+            background: #2563EB;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            letter-spacing: 0.2px;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        }
+
+        .nav-links .btn-login:hover {
+            background: #1D4ED8;
+            color: white;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+        }
+
+        section {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 120px 60px 80px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-img-container {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .hero-img {
+            max-width: 100%;
+            width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.25);
+            transform: perspective(1000px) rotateY(-15deg);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-img:hover {
+            transform: perspective(1000px) rotateY(-5deg);
+        }
+
+        /* 3D Background Effect */
+        .bg-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -2;
+            background-image:
+                linear-gradient(rgba(37, 99, 235, 0.08) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(37, 99, 235, 0.08) 2px, transparent 2px);
+            background-size: 50px 50px;
+            background-position: center;
+            transform: perspective(500px) rotateX(60deg) scale(2);
+            transform-origin: top center;
+            animation: moveGrid 10s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 0 50px;
+            }
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            line-height: 1.15;
+            color: #0F172A;
+            margin-bottom: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .highlight {
+            color: #2563EB;
+            position: relative;
+        }
+
+        .hero p {
+            color: #475569;
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .btn,
+        button {
+            padding: 14px 28px;
+            border-radius: 8px;
+            border: none;
+            background: #6185d3;
+            color: #fef7f7;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(24, 34, 55, 0.25);
+        }
+
+        .btn:hover,
+        button:hover {
+            transform: translateY(-2px);
+            background: #1D4ED8;
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.35);
+        }
+
+        /* SECTIONS */
+        .section-title {
+            color: #0F172A;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            color: #64748B;
+            font-size: 16px;
+            margin-bottom: 48px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card {
+            width: 320px;
+            padding: 32px 24px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            border-color: #1e2c3e;
+        }
+
+        .card h3 {
+            color: #0F172A;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .course-card {
+            text-align: center;
+            width: 200px;
+            padding: 24px;
+        }
+
+        .course-card .card-icon {
+            background: #F1F5F9;
+            color: #334155;
+            font-size: 24px;
+        }
+
+        /* FORMS & AUTH */
+        .auth {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            padding: 48px;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            text-align: left;
+        }
+
+        .auth h2 {
+            color: #0F172A;
+            margin-bottom: 8px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .auth>p {
+            color: #64748B;
+            text-align: center;
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            margin-top: 20px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #0F172A;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #64748B;
+            font-size: 14px;
+            border-top: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            margin-top: 60px;
+        }
+
+        @media(max-width:768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .nav-links a {
+                margin: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 360px;
+            }
+
+            .auth {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="logo">Carvia</div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#courses">Courses</a>
+            <a href="#quiz">Quiz</a>
+            <a href="signuplogin.html">Sign In</a>
+            <a href="#signup" class="btn-login">Get Started</a>
+        </div>
+    </div>
+
+    <section id="home" class="hero">
+        <h1>Design Your <span class="highlight">Future</span><br>with Confidence</h1>
+        
+        
+        <button class="btn" style="padding: 30px 90px; font-size: 28px;" onclick="goToSignup()">Start Your Journey
+            Today</button>
+    </section>
+    <section>
+        <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;font-size: large;">
+            <b></b> A professional <b style="font-style: bold;font-size: larger;text-align: center;">AI-powered</b> career platform providing <br>personalized guidance, smart skill tracking, and gamified
+            growth for ambitious learners.
+            </b>
+        </p>
+    </section>
+
+    <section id="features">
+        <h2 class="section-title">Core Platform Features</h2>
+        <p class="section-subtitle">Everything you need to accelerate your career trajectory.</p>
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>AI Career Guidance</h3>
+                <p>Pinpoint the right career path with our intelligent assessment engine powered by predictive
+                    analytics.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>Skill Development</h3>
+                <p>Master essential technical and behavioral competencies through a structured, step-by-step curriculum.
+                </p>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>Smart Resume Builder</h3>
+                <p>Generate ATS-optimized resumes customized for specific roles with real-time AI impact suggestions.
+                </p>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>AI Mock Interviews</h3>
+                <p>Practice with simulated video interviews spanning technical and HR rounds, receiving instant detailed
+                    feedback.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>Verifiable Growth</h3>
+                <p>Earn authoritative certificates and build a portfolio of real-world projects that stand out to
+                    recruiters.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" style="background: #faf8fa; border-top: 1px solid #cdd0d3; border-bottom: 1px solid #E2E8F0;">
+        <h2 class="section-title">Explore Learning Tracks</h2>
+        <p class="section-subtitle">Industry-aligned curriculums designed by experts.</p>
+        <div class="cards">
+            <div class="card course-card">
+                <div class="card-icon"></div>
+                <h3>Algorithms</h3>
+                <p>C, C++ & Data Structures</p>
+            </div>
+            <div class="card course-card">
+                <div class="card-icon"></div>
+                <h3>Web Dev</h3>
+                <p>Full-stack JavaScript</p>
+            </div>
+            <div class="card course-card">
+                <div class="card-icon"></div>
+                <h3>AI & ML</h3>
+                <p>Python & Data Science</p>
+            </div>
+            <div class="card course-card">
+                <div class="card-icon"></div>
+                <h3>Infrastructure</h3>
+                <p>Cloud & DevOps</p>
+            </div>
+            <div class="card course-card">
+                <div class="card-icon"></div>
+                <h3>Security</h3>
+                <p>Cybersecurity Ops</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz">
+        <h2 class="section-title">Find Your Optimal Path</h2>
+        <p class="section-subtitle">Let our AI match you with the perfect starting point.</p>
+        <div class="auth">
+            <h2>Course Matcher</h2>
+
+            <label>Primary Area of Interest</label>
+            <select id="interest">
+                <option value="">Select a domain</option>
+                <option value="programming">Software Engineering</option>
+                <option value="ai">Artificial Intelligence</option>
+                <option value="web">Web Architecture</option>
+                <option value="data">Data Engineering</option>
+                <option value="cyber">Information Security</option>
+                <option value="Cloud computing">Cloud Architecture</option>
+            </select>
+
+            <label>Current Proficiency</label>
+            <select id="level">
+                <option value="">Select proficiency</option>
+                <option value="beginner">Entry Level (No prior experience)</option>
+                <option value="intermediate">Intermediate (Foundational knowledge)</option>
+                <option value="advanced">Advanced (Industry experience)</option>
+            </select>
+
+            <label>Preferred Learning Modality</label>
+            <select id="style">
+                <option value="">Select modality</option>
+                <option value="theory">Theoretical deep dive</option>
+                <option value="projects">Practical project execution</option>
+                <option value="both">Hybrid learning</option>
+            </select>
+
+            <button onclick="giveSuggestion()" style="width:100%; margin-top:32px;">Analyze Profile</button>
+            <div id="suggestion"
+                style="margin-top:24px; padding:16px; background:#EFF6FF; border-radius:8px; display:none; color:#1E3A8A; font-weight: 500; font-size:14px; border:1px solid #BFDBFE;">
+            </div>
+        </div>
+    </section>
+
+    <section id="signup" style="background: #7183a1; color: white;">
+        <h2 class="section-title" style="color: white;">Join the Platform</h2>
+        <p class="section-subtitle" style="color: #94A3B8;">Create your unified Carvia account today.</p>
+        <div class="auth">
+            <h2>Sign Up</h2>
+            <p>Ready to accelerate your career?</p>
+
+            <label>Email Address</label>
+            <input id="signup-email" type="email" placeholder="professional@example.com">
+
+            <label>Secure Password</label>
+            <input id="signup-password" type="password" placeholder="Min 6 characters">
+
+            <label>Platform Role</label>
+            <select id="signup-userType">
+                <option value="">Select your appropriate tier</option>
+                <option value="school">Foundation (School Student)</option>
+                <option value="college">Academic (College Student)</option>
+                <option value="fresher">Entry-Level (Recent Graduate)</option>
+                <option value="worker">Professional (Working Role)</option>
+            </select>
+
+            <button onclick="signup()" style="width:100%; margin-top:32px;">Create Unified Account</button>
+            <p style="margin-top:24px; text-align: center; border-top: 1px solid #E2E8F0; padding-top: 24px;">Already
+                have an account? <a href="signuplogin.html"
+                    style="color: #2563EB; font-weight:600; text-decoration:none;">Sign In securely</a></p>
+            <p id="signup-status" style="margin-top:16px; font-weight: 500; text-align: center;"></p>
+        </div>
+    </section>
+
+
+    <footer>
+        © 2026 Carvia. Built for professional excellence.
+    </footer>
+
+    <script>
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        function isValidEmail(e) { return emailRegex.test(e); }
+
+        async function checkEmailExists(email) {
+            try {
+                const r = await fetch('http://localhost:5000/api/auth/check-email', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+                if (r.ok) { const d = await r.json(); return d.exists; }
+                return false;
+            } catch (e) { return false; }
+        }
+
+        function goToSignup() { document.getElementById("signup").scrollIntoView({ behavior: "smooth" }); }
+
+        function showStatus(msg, isError = false) {
+            const el = document.getElementById('signup-status');
+            el.textContent = msg;
+            el.style.color = isError ? '#DC2626' : '#059669';
+        }
+
+        async function signup() {
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value.trim();
+            const userType = document.getElementById('signup-userType').value;
+
+            if (!email || !password || !userType) { showStatus('Please fill in all required fields.', true); return; }
+            if (!isValidEmail(email)) { showStatus('Please provide a valid email format.', true); return; }
+            if (password.length < 6) { showStatus('Password must meet length requirements.', true); return; }
+
+            showStatus('Provisioning account structure...', false);
+            document.getElementById('signup-status').style.color = '#2563EB';
+
+            try {
+                const exists = await checkEmailExists(email);
+                if (exists) { showStatus('Identity already registered. Please sign in.', true); return; }
+
+                const name = email.split('@')[0];
+                const r = await fetch(`http://localhost:5000/api/auth/register`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password, userType })
+                });
+
+                const data = await r.json();
+                if (r.ok) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    localStorage.setItem('carvia_user_id', data.user.id);
+                    localStorage.setItem('carvia_token', data.token);
+
+                    showStatus('Identity verified. Redirecting to workspace...', false);
+                    setTimeout(() => {
+                        if (userType === 'fresher') window.location.href = 'dashboardfreshers.html';
+                        else if (userType === 'school') window.location.href = 'dashboardschool.html';
+                        else if (userType === 'college') window.location.href = 'dashboardcollege.html';
+                        else window.location.href = 'dashboardworkers.html';
+                    }, 1500);
+                } else { showStatus(data.message || 'Verification failed.', true); }
+            } catch (e) {
+                showStatus('Network latency. Falling back to local state...', true);
+                setTimeout(() => {
+                    localStorage.setItem('currentUser', email);
+                    localStorage.setItem('userType', userType);
+                    if (userType === 'fresher') window.location.href = 'dashboardfreshers.html';
+                    else if (userType === 'college') window.location.href = 'dashboardcollege.html';
+                    else if (userType === 'school') window.location.href = 'dashboardschool.html';
+                    else window.location.href = 'dashboardworkers.html';
+                }, 1500);
+            }
+        }
+
+        async function giveSuggestion() {
+            const interest = document.getElementById('interest').value;
+            const level = document.getElementById('level').value;
+            const style = document.getElementById('style').value;
+            const el = document.getElementById('suggestion');
+
+            if (!interest || !level || !style) {
+                el.style.display = 'block';
+                el.style.borderColor = '#FECACA';
+                el.style.background = '#FEF2F2';
+                el.style.color = '#B91C1C';
+                el.textContent = 'Please complete all parameters to run the analysis.';
+                return;
+            }
+
+            el.style.borderColor = '#BFDBFE';
+            el.style.background = '#EFF6FF';
+            el.style.color = '#1E3A8A';
+
+            let s = '<strong>AI Analysis:</strong><br>';
+            if (interest === 'programming') s += 'Recommended stack: C++ foundational structures followed by Advanced Python patterns.';
+            else if (interest === 'ai') s += 'Recommended stack: Neural Networks framework engineering via Python and TensorFlow.';
+            else if (interest === 'web') s += 'Recommended stack: React/Next.js frontend with Node.js scalable microservices.';
+            else if (interest === 'data') s += 'Recommended stack: Distributed SQL workflows and Pandas/Spark analytics.';
+            else if (interest === 'cyber') s += 'Recommended stack: Network protocol security and advanced ethical penetration testing.';
+            else if (interest === 'Cloud computing') s += 'Recommended stack: AWS Solutions Architect preparation and Kubernetes orchestration.';
+
+            if (style === 'projects') s += '<br>Focus alignment: Execution-heavy roadmap with 4 major GitHub deployment projects.';
+            else if (style === 'theory') s += '<br>Focus alignment: Core algorithm and system design paradigm studies.';
+
+            el.style.display = 'block';
+            el.innerHTML = s;
+        }
+    </script>
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+</html>

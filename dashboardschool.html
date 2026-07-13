@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carvia Dashboard - School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F8FAFC, #E0E7FF);
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #FFFFFF;
+            border-right: 1px solid #E2E8F0;
+            box-shadow: 1px 0 5px rgba(0, 0, 0, 0.02);
+            padding: 20px;
+            border-right: 1px solid #eee;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            color: #6366F1;
+            margin-bottom: 30px;
+            font-size: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #444;
+            padding: 10px 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-size: 18px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #E0E7FF;
+            color: #6366F1;
+            font-weight: 600;
+        }
+
+        .main {
+            flex: 1;
+            margin-left: 220px;
+            padding: 25px 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            color: #6366F1;
+            font-size: 30px;
+        }
+
+        .logout-btn {
+            padding: 9px 20px;
+            background: #6366F1;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #4F46E5;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 38px 42px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #C7D2FE, #FBCFE8);
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease;
+        }
+
+
+
+        .hero h2 {
+            font-size: 32px;
+            color: #3730A3;
+            margin-bottom: 6px;
+        }
+
+        .hero p {
+            color: #4338CA;
+            font-size: 18px;
+        }
+
+        .hero-icon {
+            font-size: 76px;
+            opacity: 0.5;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #3730A3;
+            margin-bottom: 15px;
+        }
+
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.15);
+        }
+
+        .stat-card .icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card h4 {
+            color: #3730A3;
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        .stat-card .value {
+            font-size: 30px;
+            font-weight: 700;
+            color: #6366F1;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.15);
+        }
+
+        .card .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .card h4 {
+            color: #3730A3;
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .points-panel {
+            background: #FFFFFF;
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .points-panel h3 {
+            color: #6366F1;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .points-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+        }
+
+        .points-item {
+            background: rgba(99, 102, 241, 0.06);
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 28px;
+            color: #444;
+            text-align: center;
+        }
+
+        .points-item span {
+            display: block;
+            font-size: 28px;
+            font-weight: 700;
+            color: #6366F1;
+            margin-top: 4px;
+        }
+
+        .progress-section {
+            background: #FFFFFF;
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .progress-section h3 {
+            color: #6366F1;
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .prog-item {
+            margin-bottom: 14px;
+        }
+
+        .prog-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 28px;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .bar {
+            height: 10px;
+            background: #E0E7FF;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #A5B4FC, #6366F1);
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .quick-btn {
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: #2563EB;
+            color: white;
+            font-size: 28px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .quick-btn:hover {
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .notif-card {
+            background: #FFFFFF;
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .notif-card h3 {
+            color: #6366F1;
+            margin-bottom: 14px;
+            font-size: 18px;
+        }
+
+        .notif-item {
+            padding: 12px 15px;
+            background: rgba(99, 102, 241, 0.06);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: #444;
+            border-left: 4px solid #A5B4FC;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 28px;
+            padding: 30px 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">Carvia</div>
+        <a href="homepage.html">Home</a>
+        <a href="./careerguidance.html">Career Guidance</a>
+        <a href="course.html">Course</a>
+        <a href="quizz.html">Quiz</a>
+        <a href="./Tutorial.html">Tutorial</a>
+        <a href="./debug.html">Debug</a>
+        <a href="./progress.html">Progress</a>
+    </div>
+    <!-- Main content -->
+    <div class="main">
+        <!-- 1. HEADER SECTION -->
+        <div class="hero">
+            <div>
+                <h2 id="welcome">Welcome, Students! </h2>
+                <p>Build skills, ace interviews &amp; land your dream internship</p>
+            </div>
+            <div class="hero-icon"></div>
+        </div>
+
+        <!-- 2. PERFORMANCE SUMMARY -->
+        <div class="section" id="performance">
+            <h3> Performance Summary</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4> Points</h4>
+                    <p id="points">0</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width:70%"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h4> Progress</h4>
+                    <p id="progress">Courses Completed: 0 </p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width:40%"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h4> Skill Level</h4>
+                    <p id="skill">Beginner</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width:25%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 3. MAIN FEATURES -->
+        <div class="section" id="features">
+            <h3> Main Features</h3>
+            <div class="cards">
+                <a class="card" href="quizz.html">
+                    <h4>Quiz</h4>
+                    <p>Test your knowledge</p>
+                </a>
+                <a class="card" href="course.html">
+                    <h4>Courses</h4>
+                    <p>Learn coding & skills</p>
+                </a>
+                <a class="card" href="./Tutorial.html">
+                    <h4>Tutorials</h4>
+                    <p>Improve your skills</p>
+                </a>
+                <a class="card" href="./debug.html">
+                    <h4>Debug</h4>
+                    <p>Practice problem-solving</p>
+                </a>
+                <a class="card" href="progress.html">
+                    <h4>Skills</h4>
+                    <p>Track your skills</p>
+                </a>
+                <a class="card" href="chatbotschool.html">
+                    <h4>Chatbot</h4>
+                    <p>Ask anything</p>
+                </a>
+            </div>
+        </div>
+        <div class="section" id="course">
+            <h3> Courses</h3>
+            <p>Explore the learning path for students. Start with the basics, then move to advance through coding,
+                design,
+                and data courses.</p>
+            <ul>
+                <li>HTML & CSS fundamentals</li>
+                <li>JavaScript basics and projects</li>
+                <li>Python for beginners</li>
+                <li>SQL and data handling</li>
+                <li>Machine learning and AI introduction</li>
+            </ul>
+        </div>
+        <!-- 4. GAMIFICATION -->
+        <div class="section" id="gamification">
+            <h3> Gamification & Points</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4> Streak</h4>
+                    <p id="streakCount">0 days</p>
+                </div>
+                <div class="card">
+                    <h4> Level</h4>
+                    <p id="userLevel">1</p>
+                </div>
+                <div class="card">
+                    <h4> Daily Challenge</h4>
+                    <p>Complete quiz today</p>
+                </div>
+            </div>
+            <div class="points-breakdown"
+                style="margin-top: 20px; padding: 15px; background: rgba(99,102,241,0.08); border-radius: 10px;">
+                <h4 style="color: #6366F1; margin-bottom: 10px;">Points Breakdown:</h4>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; font-size: 18px;">
+                    <div> Quizzes: <span id="quizPoints">0</span></div>
+                    <div> Courses: <span id="coursePoints">0</span></div>
+                    <div> Assignments: <span id="assignmentPoints">0</span></div>
+                    <div> Projects: <span id="projectPoints">0</span></div>
+                </div>
+            </div>
+        </div>
+        <!-- 5. PROGRESS TRACKING -->
+        <div class="section" id="progress">
+            <h3> Progress Tracking</h3>
+            <p>Courses Completed: </p>
+            <p>Quiz Score: 0%</p>
+
+        </div>
+
+
+        <!-- 8. NOTIFICATIONS -->
+        <div class="section notifications" id="notifications">
+            <h3> Notifications</h3>
+            <p> New course available!</p>
+            <p> Daily challenge updated</p>
+        </div>
+        <div class="footer">© 2026 Carvia </div>
+    </div>
+    <script>
+        localStorage.setItem('lastDashboard', 'dashboardschool.html');
+
+        const API_BASE = 'http://localhost:5000/api';
+
+        async function loadDashboardData() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    console.log('No token found, using demo data');
+                    loadDemoData();
+                    return;
+                }
+
+                const response = await fetch(`${API_BASE}/auth/profile`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    const user = await response.json();
+                    updateDashboardWithUserData(user);
+                } else {
+                    console.log('Profile fetch failed, using demo data');
+                    loadDemoData();
+                }
+
+                // Load points data
+                await loadUserPoints();
+            } catch (error) {
+                console.log('Dashboard data load failed:', error);
+                loadDemoData();
+            }
+        }
+
+        async function loadUserPoints() {
+            try {
+                const userId = localStorage.getItem('userId') || 'guest';
+                const response = await fetch(`${API_BASE}/points/user/${userId}`, {
+                    headers: {
+                        ...(localStorage.getItem('token') && {
+                            'Authorization': `Bearer ${localStorage.getItem('token')}`
+                        })
+                    }
+                });
+
+                if (response.ok) {
+                    const pointsData = await response.json();
+                    updatePointsDisplay(pointsData);
+                } else {
+                    console.log('Points fetch failed, using demo points');
+                    loadDemoPoints();
+                }
+            } catch (error) {
+                console.log('Points load failed:', error);
+                loadDemoPoints();
+            }
+        }
+
+        function updatePointsDisplay(pointsData) {
+            document.getElementById('userPoints').textContent = pointsData.totalPoints || 0;
+            document.getElementById('userLevel').textContent = pointsData.level || 1;
+            document.getElementById('quizPoints').textContent = pointsData.pointsBreakdown?.quizzes || 0;
+            document.getElementById('coursePoints').textContent = pointsData.pointsBreakdown?.courses || 0;
+            document.getElementById('assignmentPoints').textContent = pointsData.pointsBreakdown?.assignments || 0;
+            document.getElementById('projectPoints').textContent = pointsData.pointsBreakdown?.projects || 0;
+
+            const streakElement = document.getElementById('streakCount');
+            if (streakElement) {
+                const currentStreak = pointsData.streak?.currentStreak || 0;
+                streakElement.textContent = `${currentStreak} day${currentStreak !== 1 ? 's' : ''}`;
+            }
+        }
+
+        function loadDemoPoints() {
+            document.getElementById('userPoints').textContent = '1,250';
+            document.getElementById('userLevel').textContent = '3';
+            document.getElementById('quizPoints').textContent = '650';
+            document.getElementById('coursePoints').textContent = '320';
+            document.getElementById('assignmentPoints').textContent = '180';
+            document.getElementById('projectPoints').textContent = '100';
+
+            const streakElement = document.getElementById('streakCount');
+            if (streakElement) {
+                streakElement.textContent = '5 days';
+            }
+        }
+
+        function loadDemoData() {
+            const demoData = {
+                name: 'Student Explorer',
+                points: 0,
+                coursesCompleted: 0,
+                skillLevel: 'Beginner',
+                quizScore: '0%',
+                suggested: 'Learn Python and build small web projects',
+                streak: 0
+            };
+            updateDashboardWithUserData(demoData);
+        }
+
+        function updateDashboardWithUserData(user) {
+            document.getElementById('welcome').textContent = ` Welcome, ${user.name || 'Student'}!`;
+            document.getElementById('points').textContent = user.points || 0;
+            document.getElementById('progress').textContent = `Courses Completed: ${user.coursesCompleted || 0}`;
+            document.getElementById('skill').textContent = user.skillLevel || 'Beginner';
+
+            const progressBars = document.querySelectorAll('.progress-bar .progress');
+            if (progressBars.length >= 3) {
+                const pointsPercent = Math.min((user.points || 0) / 1000 * 100, 100);
+                const coursesPercent = Math.min((user.coursesCompleted || 0) / 8 * 100, 100);
+                const skillPercent = user.skillLevel === 'Advanced' ? 75 : user.skillLevel === 'Intermediate' ? 50 : 25;
+
+                progressBars[0].style.width = `${pointsPercent}%`;
+                progressBars[1].style.width = `${coursesPercent}%`;
+                progressBars[2].style.width = `${skillPercent}%`;
+            }
+
+            const progressSection = document.querySelector('#progress');
+            if (progressSection) {
+                const paragraphs = progressSection.querySelectorAll('p');
+                if (paragraphs.length >= 2) {
+                    paragraphs[0].textContent = `Courses Completed: ${user.coursesCompleted || 0} / 8`;
+                    paragraphs[1].textContent = `Quiz Score: ${user.quizScore || '0%'}`;
+                }
+            }
+
+            const aiSection = document.querySelector('#ai');
+            if (aiSection) {
+                const lines = aiSection.querySelectorAll('p');
+                if (lines.length >= 2) {
+                    lines[0].textContent = `Suggested: ${user.suggested || 'Learn Python and build small web projects'}`;
+                    lines[1].textContent = `Tip: Keep a ${user.streak || 0}-day streak for steady progress.`;
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboardData();
+        });
+
+        function logout() {
+            if (confirm('Log out and return to the login page?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = 'signuplogin.html';
+            }
+        }
+
+        function startLearning() {
+            try {
+                const userId = localStorage.getItem('carvia_user_id') || localStorage.getItem('userId') || 'guest';
+                const token = localStorage.getItem('token');
+                if (token) {
+                    fetch(`${API_BASE}/courses/recommended`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ userId: userId, interests: ['programming', 'math', 'science'] })
+                    }).then(response => {
+                        if (response.ok) return response.json();
+                    }).then(courses => {
+                        if (courses && courses.length > 0) {
+                            alert(`Recommended courses: ${courses.map(c => c.title).join(', ')}`);
+                        }
+                    }).catch(error => console.log('Course recommendations failed:', error))
+                        .finally(() => {
+                            window.location.href = 'homepage.html#courses';
+                        });
+                } else {
+                    window.location.href = 'homepage.html#courses';
+                }
+            } catch (error) {
+                window.location.href = 'homepage.html#courses';
+            }
+        }
+
+        function takeQuiz() {
+            try {
+                const userId = localStorage.getItem('carvia_user_id') || localStorage.getItem('userId') || 'guest';
+                const token = localStorage.getItem('token');
+                if (token) {
+                    fetch(`${API_BASE}/career/assessment`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ userId: userId, answers: {} })
+                    }).then(response => {
+                        if (response.ok) {
+                            window.location.href = 'quizz.html';
+                        } else {
+                            window.location.href = 'quizz.html';
+                        }
+                    }).catch(error => {
+                        console.log('Assessment creation failed:', error);
+                        window.location.href = 'quizz.html';
+                    });
+                } else {
+                    window.location.href = 'quizz.html';
+                }
+            } catch (error) {
+                window.location.href = 'quizz.html';
+            }
+        }
+    </script>
+
+    <!-- AI Chat Widget -->
+    <script src="backend.js"></script>
+    <script src="ai-chat-widget.js"></script>
+</body>
+
+</html>
